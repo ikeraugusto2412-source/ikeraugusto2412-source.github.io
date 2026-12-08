@@ -155,6 +155,19 @@ const GALLERIES = [
     active: false,
     link: '/project/hyrox-barcelona',
   },
+  {
+    id: 'fm-sitges-2025',
+    num: '010',
+    title: 'FESTA MAJOR',
+    field: 'SITGES · CORREFOC',
+    count: '39 PHOTOGRAPHS',
+    image: '/assets/fm-sitges-2025/R6M22469.webp',
+    // Tall portrait cover: a devil with the maza raised against the sunset
+    width: 370,
+    height: 520,
+    active: false,
+    link: '/project/fm-sitges-2025',
+  },
 ];
 
 export default function PlaybookHero() {

@@ -269,8 +269,9 @@ const allProjects = [
         'R6M23045', 'R6M23186', 'R6M23032', 'R6M23686', 'R6M24298', 'R6M24302', 'R6M24389', 'R6M24392', 'R6M24659',
       ],
     },
-    coverImage: fmSitges2025Images.find((s) => s.includes('R6M22753')) ?? fmSitges2025Images[0],
-    coverPosition: 'center 40%',
+    // Cover: a devil with the maza raised against the sunset (the photographer's pick)
+    coverImage: fmSitges2025Images.find((s) => s.includes('R6M22469')) ?? fmSitges2025Images[0],
+    coverPosition: 'center 35%',
     gridImages: fmSitges2025Images,
     location: 'Sitges, Catalunya, Spain',
     year: '2025',
