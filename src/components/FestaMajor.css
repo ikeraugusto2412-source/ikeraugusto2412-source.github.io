@@ -423,6 +423,11 @@
   margin-bottom: 2.5rem;
 }
 
+.festa-grid-toolbar {
+  padding: 0 clamp(1rem, 4vw, 3rem);
+  margin-bottom: 1.5rem;
+}
+
 .festa-grid {
   columns: 4 220px;
   column-gap: clamp(0.5rem, 1.2vw, 1rem);

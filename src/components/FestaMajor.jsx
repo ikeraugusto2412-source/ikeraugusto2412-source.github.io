@@ -363,7 +363,7 @@ export function Cercavila({ images, parade, onOpen }) {
   );
 }
 
-export function FestaGrid({ images, title, onOpen }) {
+export const FestaGrid = React.forwardRef(function FestaGrid({ images, title, onOpen, toolbar, tone }, ref) {
   const { dict } = useLanguage();
   const t = dict.projectDetail.festa;
   return (
@@ -373,9 +373,18 @@ export function FestaGrid({ images, title, onOpen }) {
         <h2>{t.gridTitle}</h2>
         <p>{t.gridDesc.replace('{count}', images.length)}</p>
       </header>
-      <div className="festa-grid">
+      {toolbar && <div className="festa-grid-toolbar">{toolbar}</div>}
+      {/* data-photo lets the gallery ruler find each photo */}
+      <motion.div
+        key={tone ?? 'all'}
+        ref={ref}
+        className="festa-grid"
+        initial={tone == null ? false : { opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      >
         {images.map((src, i) => (
-          <div key={src} className="festa-grid-item">
+          <div key={src} className="festa-grid-item" data-photo={i}>
             <ProgressiveImage
               src={src}
               alt={`${title} — ${i + 1}`}
@@ -385,7 +394,7 @@ export function FestaGrid({ images, title, onOpen }) {
             />
           </div>
         ))}
-      </div>
+      </motion.div>
     </section>
   );
-}
+});
