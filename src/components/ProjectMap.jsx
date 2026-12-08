@@ -20,6 +20,10 @@ const PLACES = {
   'the-weeknd': [2.15, 41.36],
   'vie-nuit': [2.19, 41.4],
   'hyrox-barcelona': [2.13, 41.355],
+  'fm-sitges-2025': [1.807, 41.236],
+  'fc-barcelona': [2.07, 41.37], // Ciutat Esportiva, Sant Joan Despí
+  'blanca-subur': [1.8, 41.235],
+  'ue-sitges': [1.81, 41.24],
   'tour-de-france': [1.81, 41.24],
 };
 // Points closer than this (in map units, 1000 wide) are merged into one pin, so the map never

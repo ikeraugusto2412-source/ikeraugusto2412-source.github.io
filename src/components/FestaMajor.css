@@ -1,0 +1,464 @@
+/* ── Festa Major gallery: embers hero, cercavila parade, full grid ───── */
+
+/* Hero */
+.festa-hero {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 45% at 50% 105%, rgba(255, 90, 10, 0.45), transparent 70%),
+    radial-gradient(60% 40% at 50% 0%, rgba(120, 20, 0, 0.3), transparent 70%),
+    #080202;
+  isolation: isolate;
+  cursor: crosshair;
+}
+
+.festa-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* A breathing wall of heat behind everything */
+.festa-hero-glow {
+  position: absolute;
+  inset: -10%;
+  z-index: 0;
+  background:
+    radial-gradient(45% 35% at 50% 85%, rgba(255, 120, 20, 0.35), transparent 70%),
+    radial-gradient(30% 25% at 20% 95%, rgba(255, 60, 0, 0.3), transparent 70%),
+    radial-gradient(30% 25% at 80% 95%, rgba(255, 60, 0, 0.3), transparent 70%);
+  animation: festa-breathe 3.2s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes festa-breathe {
+  from { opacity: 0.6; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+.festa-embers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.festa-hero-frames {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.5vw, 2.5rem);
+  z-index: 1;
+  padding-top: 4vh;
+}
+
+.festa-hero-frame {
+  position: relative;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  width: clamp(130px, 22vw, 330px);
+  aspect-ratio: 2 / 3;
+}
+
+.festa-hero-frame-inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75), 0 0 70px rgba(255, 80, 10, 0.28);
+  transform: translate3d(calc(var(--px) * var(--depth) * -1px), calc(var(--py) * var(--depth) * -1px), 0);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.festa-hero-frame-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.08) brightness(0.84) contrast(1.05);
+  transition: filter 0.5s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Firelight: the flames below light the photos, flickering */
+.festa-hero-frame-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 70% at 50% 115%, rgba(255, 120, 30, 0.55), rgba(255, 60, 0, 0.12) 55%, transparent 75%);
+  mix-blend-mode: screen;
+  animation: festa-firelight 1.6s steps(1, end) infinite;
+  pointer-events: none;
+}
+
+.festa-hero-frame--1 .festa-hero-frame-inner::after { animation-duration: 1.9s; animation-delay: -0.4s; }
+.festa-hero-frame--2 .festa-hero-frame-inner::after { animation-duration: 1.3s; animation-delay: -0.9s; }
+
+@keyframes festa-firelight {
+  0% { opacity: 0.75; }
+  12% { opacity: 1; }
+  23% { opacity: 0.6; }
+  37% { opacity: 0.95; }
+  48% { opacity: 0.7; }
+  61% { opacity: 1; }
+  74% { opacity: 0.65; }
+  88% { opacity: 0.9; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .festa-hero-frame:hover .festa-hero-frame-inner img {
+    filter: saturate(1.2) brightness(1.02) contrast(1.05);
+    transform: scale(1.05);
+  }
+}
+
+.festa-hero-frame--1 {
+  width: clamp(160px, 27vw, 410px);
+  z-index: 2;
+}
+
+.festa-hero-frame--0 {
+  margin-top: 12vh;
+}
+
+.festa-hero-frame--2 {
+  margin-top: -10vh;
+}
+
+.festa-hero-frame:focus-visible {
+  outline: 2px solid #ffb35c;
+  outline-offset: 4px;
+}
+
+.festa-hero-title {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  pointer-events: none;
+}
+
+.festa-hero-title h1 {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4.2rem, 15vw, 14rem);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #fff4e6;
+  filter: url(#festa-heat);
+  animation: festa-burn 2.4s linear infinite;
+}
+
+/* "MAJOR": outlined letters with fire showing through */
+.festa-hero-title h1 span:last-child {
+  background: linear-gradient(0deg, #ff3d00 0%, #ff8a00 35%, #ffd27a 70%, #fff6dc 100%);
+  background-size: 100% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 190, 110, 0.9);
+  animation: festa-rise 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes festa-burn {
+  0%, 100% { text-shadow: 0 0 24px rgba(255, 120, 20, 0.6), 0 0 80px rgba(255, 60, 0, 0.45), 0 -6px 40px rgba(255, 170, 60, 0.35); }
+  18% { text-shadow: 0 0 30px rgba(255, 140, 30, 0.75), 0 0 110px rgba(255, 70, 0, 0.55), 0 -10px 50px rgba(255, 190, 80, 0.45); }
+  33% { text-shadow: 0 0 18px rgba(255, 110, 20, 0.5), 0 0 70px rgba(255, 50, 0, 0.35), 0 -4px 30px rgba(255, 160, 60, 0.25); }
+  52% { text-shadow: 0 0 34px rgba(255, 150, 40, 0.8), 0 0 120px rgba(255, 80, 0, 0.6), 0 -12px 60px rgba(255, 200, 90, 0.5); }
+  71% { text-shadow: 0 0 22px rgba(255, 120, 20, 0.55), 0 0 85px rgba(255, 60, 0, 0.4), 0 -6px 36px rgba(255, 170, 60, 0.3); }
+}
+
+@keyframes festa-rise {
+  from { background-position: 0% 0%; }
+  to { background-position: 0% 100%; }
+}
+
+.festa-hero-kicker,
+.festa-hero-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffcf9e;
+  text-shadow: 0 0 12px rgba(255, 120, 20, 0.6);
+}
+
+.festa-hero-kicker {
+  display: block;
+  margin-bottom: 1.2rem;
+}
+
+.festa-hero-meta {
+  display: block;
+  margin-top: 1.4rem;
+}
+
+/* Reduced motion: still image of the fire, no animation */
+.festa-hero.is-still .festa-hero-glow,
+.festa-hero.is-still .festa-hero-frame-inner::after,
+.festa-hero.is-still .festa-hero-title h1,
+.festa-hero.is-still .festa-hero-title h1 span:last-child {
+  animation: none;
+}
+
+.festa-hero.is-still .festa-hero-title h1 {
+  filter: none;
+  text-shadow: 0 0 30px rgba(255, 110, 20, 0.55), 0 0 90px rgba(255, 60, 0, 0.35);
+}
+
+/* Section heads (shared) */
+.festa-section-head {
+  position: relative;
+  z-index: 2;
+  padding: 0 clamp(1.25rem, 5vw, 4rem);
+}
+
+.festa-section-head span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffcf9e;
+  margin-bottom: 0.6rem;
+}
+
+.festa-section-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2rem, 5vw, 4.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #fff4e6;
+}
+
+.festa-section-head p {
+  margin: 0.8rem 0 0;
+  color: rgba(255, 244, 230, 0.65);
+  font-size: 1.02rem;
+  max-width: 46ch;
+}
+
+/* Cercavila (pinned horizontal parade) */
+.festa-cercavila {
+  position: relative;
+  /* full-bleed even inside .container */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.festa-cercavila-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vh, 3rem);
+}
+
+.festa-cercavila-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.festa-track {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  padding: 0 clamp(1.25rem, 5vw, 4rem);
+  width: max-content;
+  will-change: transform;
+}
+
+.festa-track-item {
+  flex: none;
+  padding: 0;
+  border: none;
+  background: #000;
+  cursor: pointer;
+  height: clamp(260px, 56svh, 620px);
+  aspect-ratio: 2 / 3;
+  border-radius: 4px;
+  overflow: hidden;
+  transform: translateY(var(--lift, 0));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.festa-track-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .festa-track-item:hover img {
+    transform: scale(1.05);
+  }
+}
+
+.festa-track-item:focus-visible,
+.festa-strip-item:focus-visible {
+  outline: 2px solid #ffb35c;
+  outline-offset: 4px;
+}
+
+/* The fuse: progress through the parade */
+.festa-fuse {
+  position: relative;
+  z-index: 2;
+  margin: 0 clamp(1.25rem, 5vw, 4rem);
+  height: 34px;
+}
+
+.festa-fuse-line,
+.festa-fuse-burnt {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  height: 2px;
+}
+
+.festa-fuse-line {
+  right: 0;
+  background: repeating-linear-gradient(90deg, rgba(255, 207, 158, 0.45) 0 6px, transparent 6px 10px);
+}
+
+.festa-fuse-burnt {
+  background: linear-gradient(90deg, #5a1f0c, #ff6a1a);
+}
+
+.festa-fuse-spark {
+  position: absolute;
+  right: -6px;
+  top: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff1c2;
+  box-shadow: 0 0 10px 4px #ff9a2e, 0 0 26px 10px rgba(255, 80, 10, 0.6);
+  animation: festa-spark 0.18s steps(2) infinite;
+}
+
+@keyframes festa-spark {
+  50% { transform: scale(0.75); opacity: 0.85; }
+}
+
+.festa-fuse-labels {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 16px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 207, 158, 0.8);
+}
+
+/* Reduced motion: a plain swipe strip */
+.festa-cercavila--static {
+  padding: 4rem 0;
+}
+
+.festa-strip {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 2rem clamp(1.25rem, 5vw, 4rem);
+  scroll-snap-type: x mandatory;
+}
+
+.festa-strip-item {
+  flex: none;
+  width: min(60vw, 320px);
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border: none;
+  background: #000;
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+
+.festa-strip-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Every photo */
+.festa-grid-wrap {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: clamp(4rem, 9vw, 8rem) 0 10vw;
+  background: linear-gradient(#140303, #0b0303 30%, #000);
+}
+
+.festa-section-head--grid {
+  margin-bottom: 2.5rem;
+}
+
+.festa-grid {
+  columns: 4 220px;
+  column-gap: clamp(0.5rem, 1.2vw, 1rem);
+  padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+.festa-grid-item {
+  break-inside: avoid;
+  margin-bottom: clamp(0.5rem, 1.2vw, 1rem);
+}
+
+.festa-grid-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+@media (max-width: 700px) {
+  .festa-hero-frames {
+    gap: 0.5rem;
+  }
+  .festa-hero-frame {
+    width: 30vw;
+  }
+  .festa-hero-frame--1 {
+    width: 40vw;
+  }
+  .festa-grid {
+    columns: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festa-fuse-spark {
+    animation: none;
+  }
+}

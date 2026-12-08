@@ -173,7 +173,112 @@ const theWeekndGridImages = [
   '/assets/the-weeknd/webp/L1030172.webp',
 ];
 
-export const projects = [
+/* ─── Football: best-of + one album per match, grouped by club ─── */
+const fb = (match, n) => `/assets/football/${match}/${String(n).padStart(2, '0')}.webp`;
+const fbAlbum = (match, count) => Array.from({ length: count }, (_, i) => fb(match, i + 1));
+const footballClubs = [
+  {
+    id: 'barca',
+    name: 'FC Barcelona',
+    matches: [
+      { id: 'juvenil-a-2026-01', date: '2026-02', title: { en: 'U19 A · At sunset', es: 'Juvenil A · Al atardecer' }, photos: fbAlbum('barca/juvenil-a-2026-01', 12) },
+      { id: 'juvenil-a-damm', date: '2025-11', title: { en: 'U19 A vs Damm', es: 'Juvenil A vs Damm' }, photos: fbAlbum('barca/juvenil-a-damm', 12) },
+      { id: 'previa-psg', date: '2025-10', title: { en: 'Barça–PSG · Fans before kick-off', es: 'Previa Barça–PSG · La afición' }, photos: fbAlbum('barca/previa-psg', 12) },
+      { id: 'juvenil-a-zaragoza', date: '2025-09', title: { en: 'U19 A vs Real Zaragoza', es: 'Juvenil A vs Real Zaragoza' }, photos: fbAlbum('barca/juvenil-a-zaragoza', 12) },
+    ],
+  },
+  {
+    id: 'blanca-subur',
+    name: 'CF Blanca Subur',
+    matches: [
+      { id: 'juvenil-a-2026-03-28', date: '2026-03', title: { en: 'U19 A · 28 March', es: 'Juvenil A · 28 de marzo' }, photos: fbAlbum('blanca-subur/juvenil-a-2026-03-28', 12) },
+      { id: 'juvenil-a-cornella', date: '2025-11', title: { en: 'U19 A vs Cornellà', es: 'Juvenil A vs Cornellà' }, photos: fbAlbum('blanca-subur/juvenil-a-cornella', 12) },
+      { id: 'juvenil-a-2025-10-25', date: '2025-10', title: { en: 'U19 A · 25 October', es: 'Juvenil A · 25 de octubre' }, photos: fbAlbum('blanca-subur/juvenil-a-2025-10-25', 12) },
+      { id: 'juvenil-a-2025-10-19', date: '2025-10', title: { en: 'U19 A · 19 October', es: 'Juvenil A · 19 de octubre' }, photos: fbAlbum('blanca-subur/juvenil-a-2025-10-19', 12) },
+      { id: 'juvenil-a-focos', date: '2025-10', title: { en: 'U19 A · Under the lights', es: 'Juvenil A · Bajo los focos' }, photos: fbAlbum('blanca-subur/juvenil-a-focos', 12) },
+      { id: 'juvenil-a-nastic', date: '2025-09', title: { en: 'U19 A vs Nàstic', es: 'Juvenil A vs Nàstic' }, photos: fbAlbum('blanca-subur/juvenil-a-nastic', 12) },
+      { id: 'juvenil-a-girona', date: '2025-08', title: { en: 'U19 A vs Girona', es: 'Juvenil A vs Girona' }, photos: fbAlbum('blanca-subur/juvenil-a-girona', 12) },
+      { id: 'temporada-2025-26', date: '2026-05', title: { en: 'Season 2025–26 · Selects', es: 'Temporada 2025-26 · Selección' }, photos: fbAlbum('blanca-subur/temporada-2025-26', 12) },
+    ],
+  },
+  {
+    id: 'ue-sitges',
+    name: 'UE Sitges',
+    matches: [
+      { id: 'juvenil-a', season: '2025–26', title: { en: 'U19 A · League champions', es: 'Juvenil A · Campeones de liga' }, photos: fbAlbum('ue-sitges/juvenil-a', 10) },
+      { id: 'juvenil-a-2026-01-10', date: '2026-01', title: { en: 'U19 A', es: 'Juvenil A' }, photos: fbAlbum('ue-sitges/juvenil-a-2026-01-10', 10) },
+      { id: 'juvenil-b', season: '2025–26', title: { en: 'U19 B', es: 'Juvenil B' }, photos: fbAlbum('ue-sitges/juvenil-b', 8) },
+      { id: 'sub-16-b', season: '2025–26', title: { en: 'U16 B', es: 'Sub 16 B' }, photos: fbAlbum('ue-sitges/sub-16-b', 8) },
+      { id: 'sub-15-a', season: '2025–26', title: { en: 'U15 A', es: 'Sub 15 A' }, photos: fbAlbum('ue-sitges/sub-15-a', 8) },
+      { id: 'sub-15-b', season: '2025–26', title: { en: 'U15 B', es: 'Sub 15 B' }, photos: fbAlbum('ue-sitges/sub-15-b', 8) },
+      { id: 'sub-14-a', season: '2025–26', title: { en: 'U14 A', es: 'Sub 14 A' }, photos: fbAlbum('ue-sitges/sub-14-a', 8) },
+      { id: 'sub-14-b', season: '2025–26', title: { en: 'U14 B', es: 'Sub 14 B' }, photos: fbAlbum('ue-sitges/sub-14-b', 8) },
+      { id: 'sub-13-a', season: '2025–26', title: { en: 'U13 A', es: 'Sub 13 A' }, photos: fbAlbum('ue-sitges/sub-13-a', 8) },
+      { id: 'sub-12-b-10-a', season: '2025–26', title: { en: 'U12 B & U10 A', es: 'Sub 12 B y Sub 10 A' }, photos: fbAlbum('ue-sitges/sub-12-b-10-a', 8) },
+      { id: 'sub-11-a-9-a', season: '2025–26', title: { en: 'U11 A & U9 A', es: 'Sub 11 A y Sub 9 A' }, photos: fbAlbum('ue-sitges/sub-11-a-9-a', 8) },
+      { id: 'sub-11-b', season: '2025–26', title: { en: 'U11 B', es: 'Sub 11 B' }, photos: fbAlbum('ue-sitges/sub-11-b', 8) },
+      { id: 'sub-10', season: '2025–26', title: { en: 'U10 · League champions', es: 'Sub 10 · Campeones de liga' }, photos: fbAlbum('ue-sitges/sub-10', 8) },
+      { id: 'sitges-b', season: '2025–26', title: { en: 'Sitges B vs Atlètic Vilafranca B', es: 'Sitges B vs Atlètic Vilafranca B' }, photos: fbAlbum('ue-sitges/sitges-b', 8) },
+      { id: 'iniciacio', season: '2025–26', title: { en: 'Iniciació', es: 'Iniciació' }, photos: fbAlbum('ue-sitges/iniciacio', 8) },
+      { id: 'diversitges', season: '2025–26', title: { en: 'Diversitges', es: 'Diversitges' }, photos: fbAlbum('ue-sitges/diversitges', 8) },
+      { id: 'cloenda-2026', date: '2026-06', title: { en: 'End-of-season party', es: 'Cloenda de temporada' }, photos: fbAlbum('ue-sitges/cloenda-2026', 12) },
+    ],
+  },
+];
+// Each club is its own gallery: best frames first, then one album per match
+const footballClub = (id) => footballClubs.find((c) => c.id === id);
+const footballBest = {
+  barca: [
+    fb('barca/juvenil-a-zaragoza', 6), fb('barca/previa-psg', 5), fb('barca/juvenil-a-2026-01', 2), fb('barca/juvenil-a-damm', 10),
+    fb('barca/juvenil-a-2026-01', 8), fb('barca/juvenil-a-damm', 12), fb('barca/previa-psg', 4), fb('barca/juvenil-a-2026-01', 5),
+    fb('barca/juvenil-a-zaragoza', 12), fb('barca/previa-psg', 10), fb('barca/juvenil-a-damm', 1), fb('barca/juvenil-a-2026-01', 12),
+  ],
+  'blanca-subur': [
+    fb('blanca-subur/juvenil-a-2025-10-25', 11), fb('blanca-subur/juvenil-a-girona', 3), fb('blanca-subur/juvenil-a-cornella', 1), fb('blanca-subur/juvenil-a-2025-10-19', 11),
+    fb('blanca-subur/juvenil-a-focos', 7), fb('blanca-subur/juvenil-a-nastic', 3), fb('blanca-subur/temporada-2025-26', 8), fb('blanca-subur/juvenil-a-2025-10-25', 5),
+    fb('blanca-subur/juvenil-a-2026-03-28', 9), fb('blanca-subur/juvenil-a-nastic', 12), fb('blanca-subur/juvenil-a-focos', 1), fb('blanca-subur/juvenil-a-cornella', 2),
+  ],
+  'ue-sitges': [
+    fb('ue-sitges/juvenil-a', 8), fb('ue-sitges/juvenil-a', 3), fb('ue-sitges/sub-15-a', 6), fb('ue-sitges/juvenil-a-2026-01-10', 7),
+    fb('ue-sitges/sub-10', 5), fb('ue-sitges/sub-11-b', 4), fb('ue-sitges/juvenil-a', 9), fb('ue-sitges/sub-13-a', 7),
+    fb('ue-sitges/juvenil-b', 3), fb('ue-sitges/cloenda-2026', 6), fb('ue-sitges/sub-14-b', 7), fb('ue-sitges/sub-16-b', 5),
+  ],
+};
+// Every photo once (best first): the lightbox and photo links (?foto=n) index into this
+const footballGrid = (id) => [...new Set([...footballBest[id], ...footballClub(id).matches.flatMap((m) => m.photos)])];
+
+import fmSitges2025Images from './galleries/fm-sitges-2025.js';
+
+const allProjects = [
+  {
+    id: 'fm-sitges-2025',
+    type: 'photo',
+    title: 'Festa Major',
+    subtitle: 'Sitges 2025 · From the afternoon to the fire',
+    category: { en: 'Festival · Documentary', es: 'Fiestas · Documental' },
+    description: {
+      en: 'Sitges’ Festa Major, August 2025, shot from inside the crowd: the colles walking out in the afternoon, the drums, the sunset over the smoke, and the night the beasts and devils fill the streets with fire.',
+      es: 'La Festa Major de Sitges, agosto de 2025, desde dentro de la multitud: las colles saliendo por la tarde, los tambores, el atardecer entre el humo y la noche en que las bestias y los diables llenan las calles de fuego.'
+    },
+    // Hero frames (filenames): bull at sunset, the drac in red smoke, a beast in a ring of sparks
+    festa: {
+      hero: ['R6M22469', 'R6M22753', 'R6M23186'],
+      // The cercavila: the photos of the Instagram post (instagramPosts below), shown in shooting order
+      parade: [
+        'R6M24227', 'R6M22284', 'R6M22193', 'R6M22351', 'R6M22469', 'R6M22342', 'R6M22459', 'R6M22663', 'R6M22850', 'R6M22753',
+        'R6M23045', 'R6M23186', 'R6M23032', 'R6M23686', 'R6M24298', 'R6M24302', 'R6M24389', 'R6M24392', 'R6M24659',
+      ],
+    },
+    coverImage: fmSitges2025Images.find((s) => s.includes('R6M22753')) ?? fmSitges2025Images[0],
+    coverPosition: 'center 40%',
+    gridImages: fmSitges2025Images,
+    location: 'Sitges, Catalunya, Spain',
+    year: '2025',
+    format: 'Festival documentary · Correfoc',
+    instagramPosts: [
+      'https://www.instagram.com/p/DNwZkaXxGlA/'
+    ]
+  },
   {
     id: 'hyrox-barcelona',
     type: 'video',
@@ -215,6 +320,67 @@ export const projects = [
     location: 'Barcelona, Spain',
     year: '2026',
     format: '4K race edit · 30 s',
+  },
+  {
+    id: 'fc-barcelona',
+    draft: true,
+    type: 'photo',
+    title: 'FC Barcelona',
+    subtitle: 'Juvenil A & match nights',
+    category: { en: 'Sports Photography · Football', es: 'Fotografía deportiva · Fútbol' },
+    description: {
+      en: 'Match days with FC Barcelona’s Juvenil A at the Ciutat Esportiva — duels, saves, sunsets — and the fans’ flares before Barça–PSG. The best frames first, then every match in its own album.',
+      es: 'Días de partido con el Juvenil A del FC Barcelona en la Ciutat Esportiva —duelos, paradas, atardeceres— y las bengalas de la afición en la previa del Barça–PSG. Primero lo mejor, y después cada partido en su álbum.'
+    },
+    coverImage: fb('barca/juvenil-a-zaragoza', 6),
+    coverPosition: 'center 40%',
+    gridImages: footballGrid('barca'),
+    highlights: footballBest.barca,
+    matches: footballClub('barca').matches,
+    location: 'Barcelona, Spain',
+    year: '2025–2026',
+    format: 'Sports photography · Match albums',
+  },
+  {
+    id: 'blanca-subur',
+    draft: true,
+    type: 'photo',
+    title: 'Blanca Subur',
+    subtitle: 'Juvenil A · Match nights',
+    category: { en: 'Sports Photography · Football', es: 'Fotografía deportiva · Fútbol' },
+    description: {
+      en: 'CF Blanca Subur’s Juvenil A in Sitges, mostly under the floodlights: duels, goals, portraits and celebrations. The best frames first, then every match in its own album.',
+      es: 'El Juvenil A del CF Blanca Subur en Sitges, casi siempre bajo los focos: duelos, goles, retratos y celebraciones. Primero lo mejor, y después cada partido en su álbum.'
+    },
+    coverImage: fb('blanca-subur/juvenil-a-2025-10-25', 11),
+    coverPosition: 'center 45%',
+    gridImages: footballGrid('blanca-subur'),
+    highlights: footballBest['blanca-subur'],
+    matches: footballClub('blanca-subur').matches,
+    location: 'Sitges, Catalunya, Spain',
+    year: '2025–2026',
+    format: 'Sports photography · Match albums',
+  },
+  {
+    id: 'ue-sitges',
+    draft: true,
+    type: 'photo',
+    title: 'UE Sitges',
+    subtitle: 'Every team · Season 2025–26',
+    category: { en: 'Sports Photography · Football', es: 'Fotografía deportiva · Fútbol' },
+    description: {
+      en: 'A season with every UE Sitges team, from the youngest starters to the Juvenil A — league champions in 2025–26, like the U10s. Matches, celebrations and the end-of-season party. The best frames first, then one album per team.',
+      es: 'Una temporada con todos los equipos de la UE Sitges, de la iniciación al Juvenil A, campeón de liga 2025-26 igual que el Sub 10. Partidos, celebraciones y la cloenda de final de temporada. Primero lo mejor, y después un álbum por equipo.'
+    },
+    coverImage: fb('ue-sitges/juvenil-a', 8),
+    coverPosition: 'center 40%',
+    gridImages: footballGrid('ue-sitges'),
+    highlights: footballBest['ue-sitges'],
+    matches: footballClub('ue-sitges').matches,
+    albumsByTeam: true,
+    location: 'Sitges, Catalunya, Spain',
+    year: '2025–2026',
+    format: 'Sports photography · Team albums',
   },
   {
     id: 'vie-nuit',
@@ -420,6 +586,10 @@ export const projects = [
     ]
   },
 ];
+
+// Galleries marked draft: true stay out of the site until they are ready (the football clubs wait
+// for the photographer's own picks)
+export const projects = allProjects.filter((p) => !p.draft);
 
 export const photoProjects = projects.filter(p => p.type === 'photo');
 export const videoProjects = projects.filter(p => p.type === 'video');

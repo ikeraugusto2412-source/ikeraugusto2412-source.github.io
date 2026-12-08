@@ -25,6 +25,8 @@ import ReelPlayer from '../components/ReelPlayer';
 import palettes from '../data/palettes.json';
 import { sizedSrc } from '../lib/images';
 import CinemaVideoPlayer from '../components/CinemaVideoPlayer';
+import FootballArchive from '../components/FootballArchive';
+import { FestaHero, Cercavila, FestaGrid } from '../components/FestaMajor';
 import GalleryIntroTransition from '../components/GalleryIntroTransition';
 import NotFound from './NotFound';
 import { sileo } from 'sileo';
@@ -69,7 +71,11 @@ export default function ProjectDetail() {
   const fotoParam = Number(searchParams.get('foto'));
   const selectedImage =
     Number.isInteger(fotoParam) && fotoParam >= 1 && fotoParam <= galleryImages.length ? galleryImages[fotoParam - 1] : null;
-  const galleryIndex = Math.max(0, galleryImages.indexOf(selectedImage));
+  // Photos the lightbox steps through: the whole gallery, or the set it was opened from
+  // (e.g. one football match). A shared link (?foto=n) always uses the whole gallery.
+  const [lightboxSet, setLightboxSet] = useState(null);
+  const stepImages = lightboxSet?.includes(selectedImage) ? lightboxSet : galleryImages;
+  const galleryIndex = Math.max(0, stepImages.indexOf(selectedImage));
   const [slideDir, setSlideDir] = useState(0);
   const [bookOpen, setBookOpen] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
@@ -86,7 +92,8 @@ export default function ProjectDetail() {
     setSearchParams({ foto: String(index + 1) }, { replace, state: { lightbox: true }, preventScrollReset: true });
   };
 
-  const openLightbox = (img) => {
+  const openLightbox = (img, set = null) => {
+    setLightboxSet(set);
     showImage(img, { replace: false });
     playSound('shutter');
     sileo.info({ title: dict.projectDetail.fullscreenToastTitle, description: dict.projectDetail.fullscreenToastDesc });
@@ -101,9 +108,9 @@ export default function ProjectDetail() {
 
   // Lightbox navigation across the project's photos (buttons, arrow keys, swipe)
   const stepLightbox = (dir) => {
-    if (galleryImages.length < 2 || !selectedImage) return;
+    if (stepImages.length < 2 || !selectedImage) return;
     setSlideDir(dir);
-    showImage(neighbourImage(galleryImages, selectedImage, dir), { replace: true });
+    showImage(neighbourImage(stepImages, selectedImage, dir), { replace: true });
     playSound('click');
   };
 
@@ -191,6 +198,8 @@ export default function ProjectDetail() {
             />
           </div>
         </div>
+      ) : project.festa && galleryImages.length > 0 ? (
+        <FestaHero project={project} images={galleryImages} onOpen={openLightbox} />
       ) : project.id === 'huck-knife-pro' && project.gridImages && project.gridImages.length > 0 ? (
         <ErrorBoundary inline>
         <Suspense fallback={<div className="project-3d-placeholder" />}>
@@ -316,6 +325,15 @@ export default function ProjectDetail() {
           </div>
         )}
 
+        {project.festa ? (
+          <>
+            <Cercavila images={galleryImages} parade={project.festa.parade} onOpen={openLightbox} />
+            <FestaGrid images={galleryImages} title={project.title} onOpen={openLightbox} />
+          </>
+        ) : project.matches ? (
+          <FootballArchive highlights={project.highlights} matches={project.matches} clubName={project.title} byTeam={project.albumsByTeam} onOpen={openLightbox} />
+        ) : (
+        <>
         {galleryImages.length > 3 && (
           <div className="project-book-row">
             <PhotoBookTeaser project={project} count={galleryImages.length} label={dict.projectDetail.bookOpen} onOpen={() => setBookOpen(true)} />
@@ -355,6 +373,8 @@ export default function ProjectDetail() {
             <PhotoBookTeaser project={project} count={galleryImages.length} label={dict.projectDetail.bookEndCta} onOpen={() => setBookOpen(true)} />
           </div>
         )}
+        </>
+        )}
 
         <BehindTheScenes images={project.btsImages} />
 
@@ -380,14 +400,14 @@ export default function ProjectDetail() {
               <LightboxPhoto
                 key={selectedImage}
                 src={selectedImage}
-                alt={`${project.title} — ${galleryIndex + 1} / ${galleryImages.length}`}
+                alt={`${project.title} — ${galleryIndex + 1} / ${stepImages.length}`}
                 dir={slideDir}
                 variants={lightboxSlide}
                 onStep={stepLightbox}
                 onClose={closeLightbox}
               />
             </AnimatePresence>
-            {galleryImages.length > 1 && (
+            {stepImages.length > 1 && (
               <>
                 <button
                   type="button"
@@ -406,7 +426,7 @@ export default function ProjectDetail() {
                   ›
                 </button>
                 <span className="lightbox-counter" aria-hidden="true">
-                  {galleryIndex + 1} / {galleryImages.length}
+                  {galleryIndex + 1} / {stepImages.length}
                 </span>
               </>
             )}
@@ -422,7 +442,7 @@ export default function ProjectDetail() {
         {bookOpen && <PhotoBook project={project} onClose={() => setBookOpen(false)} />}
       </AnimatePresence>
 
-      {galleryImages.length > 1 && (
+      {galleryImages.length > 1 && !project.matches && !project.festa && (
         <GalleryRuler count={shownImages.length} galleryRef={galleryRef} hidden={Boolean(selectedImage) || bookOpen} />
       )}
       </div>
