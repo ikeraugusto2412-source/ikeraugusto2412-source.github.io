@@ -8,7 +8,8 @@
  *   - writes src/data/galleries/<slug>.js: the photo list in filename order
  *     (rename picks 01-…, 02-… to choose the order; the first is the cover)
  *   - keeps a copy of each picked JPG in originals/public/assets/<slug>/ (not published), where
- *     `npm run photo-info` reads the camera data shown in the lightbox
+ *     `npm run photo-info` reads the camera data shown in the lightbox. It only adds there and
+ *     never deletes: that folder also holds the full-size masters, which are not in git
  *
  * Then run `npm run images` for the responsive copies (the slug folder must be in its DIRS)
  * and `npm run photo-info`.
@@ -74,11 +75,9 @@ await Promise.all(
   }),
 );
 
-// Originals for the camera data: mirror the picks (copy new ones, drop removed ones)
+// Originals for the camera data: copy new picks. Never delete here: the folder also holds the
+// full-size masters (gitignored, no backup), and photo-info only reads the photos in the gallery.
 await fs.mkdir(originalsDir, { recursive: true });
-for (const f of await fs.readdir(originalsDir)) {
-  if (/\.jpe?g$/i.test(f) && !wanted.has(`${base(f)}.webp`)) await fs.rm(path.join(originalsDir, f));
-}
 for (const f of picks) {
   const dest = path.join(originalsDir, `${base(f)}.jpg`);
   try {
