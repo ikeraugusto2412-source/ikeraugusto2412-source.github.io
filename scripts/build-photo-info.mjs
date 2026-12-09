@@ -30,15 +30,29 @@ function originalFor(src) {
   return candidates.find((c) => flat(c).includes(folder)) ?? candidates[0];
 }
 
-function read(file) {
+const mdls = (file) => {
   const raw = execFileSync('mdls', KEYS.flatMap((k) => ['-name', k]).concat(file), { encoding: 'utf8' });
-  const v = Object.fromEntries(
+  return Object.fromEntries(
     raw.split('\n').filter(Boolean).map((l) => {
       const [k, ...rest] = l.split('=');
       return [k.trim(), rest.join('=').trim().replace(/^"|"$/g, '')];
     }),
   );
-  const has = (k) => v[k] && v[k] !== '(null)';
+};
+const known = (v, k) => v[k] && v[k] !== '(null)';
+
+function read(file) {
+  let v = mdls(file);
+  // A just-copied file is not in the Spotlight index yet (mdls says null): index it and read again
+  if (!known(v, 'kMDItemAcquisitionModel')) {
+    try {
+      execFileSync('mdimport', [file], { stdio: 'ignore' });
+    } catch {
+      // mdimport failed: the photo is reported as missing below
+    }
+    v = mdls(file);
+  }
+  const has = (k) => known(v, k);
   if (!has('kMDItemAcquisitionModel')) return null;
   const t = Number(v.kMDItemExposureTimeSeconds);
   return {
@@ -54,14 +68,15 @@ function read(file) {
 }
 
 const out = {};
-let missing = 0;
+const missing = [];
 for (const p of projects) {
   for (const src of p.gridImages) {
     const file = originalFor(src);
     const info = file && read(file);
     if (info) out[src] = info;
-    else missing++;
+    else missing.push(src);
   }
 }
 writeFileSync('src/data/photoInfo.json', JSON.stringify(out));
-console.log(`${Object.keys(out).length} photos with camera data, ${missing} without`);
+console.log(`${Object.keys(out).length} photos with camera data, ${missing.length} without`);
+for (const src of missing) console.log(`  no camera data: ${src}`);

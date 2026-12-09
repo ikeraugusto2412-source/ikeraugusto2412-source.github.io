@@ -15,6 +15,7 @@
  * and `npm run photo-info`.
  */
 import sharp from 'sharp';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -78,12 +79,22 @@ await Promise.all(
 // Originals for the camera data: copy new picks. Never delete here: the folder also holds the
 // full-size masters (gitignored, no backup), and photo-info only reads the photos in the gallery.
 await fs.mkdir(originalsDir, { recursive: true });
+const copied = [];
 for (const f of picks) {
   const dest = path.join(originalsDir, `${base(f)}.jpg`);
   try {
     await fs.access(dest);
   } catch {
     await fs.copyFile(path.join(src, f), dest);
+    copied.push(dest);
+  }
+}
+// Have Spotlight index the copies now, so `npm run photo-info` (mdls) can read their camera data
+if (copied.length && process.platform === 'darwin') {
+  try {
+    execFileSync('mdimport', copied, { stdio: 'ignore' });
+  } catch {
+    // photo-info indexes them itself if this did not work
   }
 }
 
