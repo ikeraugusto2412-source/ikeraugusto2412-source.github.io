@@ -102,7 +102,8 @@ export const textFamilies = Object.freeze([
   ['Courier Prime', 'Mono', '400,700'],
 ].map(([label, category, weights]) => Object.freeze({
   value: label.toLowerCase().replaceAll(' ', '-'), label, category, weights,
-  stack: '"Tweakit ' + label + '"',
+  // ik-com.com: Barlow is the site's own typeface, already loaded by the page
+  stack: label === 'Barlow' ? '"Barlow", "Tweakit Barlow", sans-serif' : '"Tweakit ' + label + '"',
 })));
 
 export const textFontStacks = Object.freeze(Object.fromEntries(textFamilies.map(face => [face.value, face.stack])));

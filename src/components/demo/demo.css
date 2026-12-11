@@ -130,9 +130,13 @@ strong.elastic-title {
 }
 
 .elastic-title-box {
+  /* The lettering draws capitals at ~45% of its box (the rest is room for the stretch), so the box
+     is taller than the line and pulled back with negative margins: same size, same spacing. */
   display: block;
-  height: 1.22em;
-  margin-bottom: -0.2em;
+  max-width: 100%;
+  height: 1.56em;
+  margin-top: -0.38em;
+  margin-bottom: -0.46em;
 }
 
 .elastic-title--center .elastic-title-box {

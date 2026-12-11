@@ -1,16 +1,12 @@
 import React, { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageTransition from '../components/PageTransition';
-import Footer from '../components/Footer';
-import ElasticTitle from '../components/demo/ElasticTitle';
 import { useLanguage } from '../context/LanguageContext';
+import useScrollLock from '../hooks/useScrollLock';
 import { projects } from '../data/projects';
 import { HallwayGallery } from '../vendor/hallway-gallery/adapters/react/HallwayGallery.js';
 import { configurationContract as hallContract } from '../vendor/hallway-gallery/src/configuration.js';
 import '../vendor/hallway-gallery/src/styles.css';
-import { BreathingPortrait } from '../vendor/breathing-portrait/adapters/react/BreathingPortrait.js';
-import { configurationContract as portraitContract } from '../vendor/breathing-portrait/src/configuration.js';
-import '../vendor/breathing-portrait/src/styles.css';
 import { sizedSrc } from '../lib/images';
 import './Exhibition.css';
 
@@ -21,7 +17,6 @@ import './Exhibition.css';
  *     walks you down it. Click a photo to open its gallery.
  * The selection is a placeholder until the photographer picks the 15–20 photos.
  */
-const PORTRAIT = '/assets/hugo-bravo/webp/foto portada 1.webp';
 const PICKS = [
   ['new-york', '/assets/ny/portada.webp'],
   ['fm-sitges-2025', '/assets/fm-sitges-2025/R6M22469.webp'],
@@ -36,31 +31,6 @@ const PICKS = [
   ['fm-sitges-2025', '/assets/fm-sitges-2025/R6M23186.webp'],
   ['hugo-bravo', '/assets/hugo-bravo/webp/foto portada 2.webp'],
 ];
-
-/* Tweakit Breathing Portrait (src/vendor/breathing-portrait, licensed for website use). Its field
-   is position: fixed; the intro section is transformed, so the field fills the section only. */
-function Portrait({ src, alt }) {
-  const options = useMemo(
-    () =>
-      portraitContract.toRuntimeOptions(
-        portraitContract.normalize({
-          imageUrl: encodeURI(sizedSrc(src, 1280)),
-          imageAlt: alt,
-          focalX: 50,
-          focalY: 62,
-          tileWidth: 104,
-          tileHeight: 104,
-          gap: 4,
-          seamColor: '#070707',
-          mode: 'continuous',
-          depth: 80,
-          speed: 1.2,
-        }),
-      ),
-    [src, alt],
-  );
-  return <BreathingPortrait className="expo-portrait" options={options} />;
-}
 
 export default function Exhibition() {
   const { language, localePath } = useLanguage();
@@ -121,32 +91,24 @@ export default function Exhibition() {
     [es],
   );
 
+  // The whole page is the hallway: the wheel walks it instead of scrolling the page
+  useScrollLock(true);
+
   return (
     <PageTransition>
-      <div className="expo-page">
-        <section className="expo-intro">
-          <Portrait src={PORTRAIT} alt="Hugo Bravo" />
-          <div className="expo-intro-copy">
-            <span className="expo-tag">{t.tag}</span>
-            <ElasticTitle as="h1" className="expo-title" text={t.title} delay={0.2} />
-            <p>{t.desc}</p>
-          </div>
-        </section>
-
-        <section className="hall-tweakit">
-          <HallwayGallery
-            options={options}
-            shop={shop}
-            artworks={artworks}
-            style={{ height: '100svh' }}
-            onAdd={(e) => {
-              const id = PICKS[e?.detail?.index ?? e?.index]?.[0];
-              if (id) setTimeout(() => navigate(localePath(`/project/${id}`)), 350);
-            }}
-          />
-        </section>
-        <Footer />
-      </div>
+      <h1 className="expo-sr">{t.title}</h1>
+      <section className="hall-full" aria-label={t.title}>
+        <HallwayGallery
+          options={options}
+          shop={shop}
+          artworks={artworks}
+          style={{ height: '100svh' }}
+          onAdd={(e) => {
+            const id = PICKS[e?.detail?.index ?? e?.index]?.[0];
+            if (id) setTimeout(() => navigate(localePath(`/project/${id}`)), 350);
+          }}
+        />
+      </section>
     </PageTransition>
   );
 }

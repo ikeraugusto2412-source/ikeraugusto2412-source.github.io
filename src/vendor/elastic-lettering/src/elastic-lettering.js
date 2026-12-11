@@ -27,7 +27,11 @@ export function mountElasticLettering(host, input = {}) {
   root.setAttribute('role', 'group');
   const accessible = document.createElement('span');
   accessible.className = 'el__accessible';
-  const svg = element('svg', { class: 'el__surface', 'aria-hidden': 'true', preserveAspectRatio: 'none' });
+  // ik-com.com: with a host marked data-el-align, keep the letters' true proportions (no stretch to
+  // fill) and align them left or centre; without it, the original fill behaviour.
+  const align = host.closest('[data-el-align]')?.dataset.elAlign;
+  const fit = align ? (align === 'center' ? 'xMidYMid meet' : 'xMinYMid meet') : 'none';
+  const svg = element('svg', { class: 'el__surface', 'aria-hidden': 'true', preserveAspectRatio: fit });
   root.append(accessible, svg);
   host.append(root);
 
@@ -48,7 +52,8 @@ export function mountElasticLettering(host, input = {}) {
       const paths = [];
       if (textFontStacks[options.font]) {
         const text = element('text', { x: 0, y: 360, fill: 'currentColor', 'font-size': 360,
-          'font-family': textFontStacks[options.font], 'font-weight': 800 });
+          // ik-com.com: the weight of the heading the lettering sits in (800 if unknown)
+          'font-family': textFontStacks[options.font], 'font-weight': Number(host.ownerDocument.defaultView.getComputedStyle(host).fontWeight) || 800 });
         text.textContent = character;
         group.append(text);
         const box = text.getBBox();

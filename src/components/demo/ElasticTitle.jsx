@@ -5,8 +5,8 @@ import ElasticLettering from '../../vendor/elastic-lettering/adapters/react/Elas
 import '../../vendor/elastic-lettering/src/styles.css';
 import './demo.css';
 
-// Text the Tweakit alphabet draws well: capitals, digits, Spanish accents and a few signs
-const DRAWABLE = /^[A-ZÁÉÍÓÚÜÑ0-9 .!?-]+$/;
+// Uppercase titles (in Barlow every character works, accents included)
+const DRAWABLE = /^[^a-záéíóúüñ]+$/;
 
 /*
  * Uppercase titles use Tweakit's Elastic Lettering (src/vendor/elastic-lettering, licensed for
@@ -15,14 +15,15 @@ const DRAWABLE = /^[A-ZÁÉÍÓÚÜÑ0-9 .!?-]+$/;
  */
 function TweakitTitle({ text, as, className, play, delay, align }) {
   const Tag = as;
-  const options = useMemo(() => ({ text, ink: '#ffffff', width: 1800, height: 1000, stretch: 1, bounce: 0.65, stagger: 90 }), [text]);
+  // The site's own typeface (Barlow) instead of Tweakit's geometric alphabet
+  const options = useMemo(() => ({ font: 'barlow', text, ink: '#ffffff', width: 2400, height: 1000, stretch: 1, bounce: 0.65, stagger: 90 }), [text]);
   return (
-    <Tag className={`elastic-title elastic-title--tweakit elastic-title--${align} ${className}`}>
+    <Tag className={`elastic-title elastic-title--tweakit elastic-title--${align} ${className}`} data-el-align={align}>
       <span className="elastic-title-sr">{text}</span>
       {play && (
-        // The runtime stretches the letters to fill the box, so the box keeps the design's
-        // proportion: about a quarter of the line height per character
-        <span className="elastic-title-box" style={{ width: `min(100%, ${(text.length * 0.34).toFixed(2)}em)` }} aria-hidden="true">
+        // Room for the text at the heading's size (Barlow capitals ≈ 0.7em each, letter-spaced by the
+        // runtime); the letters keep their proportions inside it
+        <span className="elastic-title-box" style={{ width: `${(text.length * 0.78).toFixed(2)}em` }} aria-hidden="true">
           <ElasticLettering options={options} style={{ width: '100%', height: '100%' }} />
         </span>
       )}
