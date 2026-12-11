@@ -571,7 +571,12 @@ export function mountReelbend(host, initial = {}) {
     }
     if (cancelled || moved) return;
     const frame = pick(event.clientX, event.clientY);
-    if (frame !== null) open(frame);
+    // ik-com.com: announce the picked picture first; a listener can cancel the enlarged view
+    // (e.g. to open that picture's gallery instead)
+    if (frame !== null) {
+      const picked = new CustomEvent("reelbend:pick", { bubbles: true, cancelable: true, detail: { picture: modulo(frame, count()) } });
+      if (root.dispatchEvent(picked)) open(frame);
+    }
   }
   root.addEventListener("pointerup", event => release(event, false), { signal });
   root.addEventListener("lostpointercapture", event => release(event, true), { signal });

@@ -62,11 +62,26 @@ export default function ReelHero() {
     return () => clearInterval(id);
   }, []);
 
+  // A tap on a frame opens that gallery (instead of enlarging the picture)
+  const stageRef = useRef(null);
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return undefined;
+    const onPick = (e) => {
+      const g = GALLERIES[e.detail?.picture];
+      if (!g) return;
+      e.preventDefault();
+      navigate(localePath(g.link));
+    };
+    el.addEventListener('reelbend:pick', onPick);
+    return () => el.removeEventListener('reelbend:pick', onPick);
+  }, [navigate, localePath]);
+
   const cur = GALLERIES[center] ?? GALLERIES[0];
   const g = dict.playbook.galleries?.[cur.id];
 
   return (
-    <motion.div className="reel-stage reel-stage--tweakit" initial="hidden" animate={introReady ? 'visible' : 'hidden'}>
+    <motion.div ref={stageRef} className="reel-stage reel-stage--tweakit" initial="hidden" animate={introReady ? 'visible' : 'hidden'}>
 
       <div className="reel-film">
         {introReady && <Reelbend ref={filmRef} options={options} style={{ height: '100%' }} />}
