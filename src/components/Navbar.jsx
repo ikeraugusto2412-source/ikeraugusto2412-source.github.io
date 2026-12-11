@@ -73,7 +73,9 @@ export default function Navbar() {
     { num: '01', label: dict.nav.home,    href: '/'        },
     { num: '02', label: dict.nav.work,    href: '/works'   },
     { num: '03', label: dict.nav.about,   href: '/about'   },
-    { num: '04', label: dict.nav.contact, href: '/contact' },
+    { num: '04', label: dict.nav.videos ?? 'Videos', href: '/videos' },
+    { num: '05', label: dict.nav.exhibition ?? 'Exhibition', href: '/exhibition' },
+    { num: '06', label: dict.nav.contact, href: '/contact' },
   ];
 
   /* GMT offset: e.g. "GMT+2", "GMT-5", "GMT+5:30" */

@@ -110,3 +110,25 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+
+/* ── Demo: Tile Rise ── */
+.next-project-tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+  perspective: 1400px;
+  background: #050505;
+}
+
+.next-project-tiles .tile {
+  /* this tile's progress: 0 = hidden below and turned away, 1 = in place */
+  --l: clamp(0, calc((var(--p) - var(--d)) / 0.4), 1);
+  background-image: var(--img);
+  background-size: calc(var(--cols) * 100%) calc(var(--rows) * 100%);
+  transform: translateY(calc((1 - var(--l)) * 70%)) rotateX(calc((1 - var(--l)) * -90deg)) scale(calc(0.85 + var(--l) * 0.15));
+  opacity: calc(var(--l) * 1.4);
+  transform-origin: 50% 100%;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  margin: -0.5px; /* no hairlines between tiles once assembled */
+}

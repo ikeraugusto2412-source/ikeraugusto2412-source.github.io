@@ -21,8 +21,14 @@ export default function NextProject({ project }) {
   const [entering, setEntering] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
 
-  const clipPath = useTransform(scrollYProgress, [0, 0.8], ['inset(18% 22% 18% 22% round 16px)', 'inset(0% 0% 0% 0% round 0px)']);
-  const scale = useTransform(scrollYProgress, [0, 0.8], [1.25, 1]);
+  // Tile Rise (demo): the next cover assembles from tiles that rise and turn over as you scroll
+  const tilesRef = useRef(null);
+  const small = typeof window !== 'undefined' && window.innerWidth < 700;
+  const COLS = small ? 6 : 10;
+  const ROWS = small ? 9 : 6;
+  useMotionValueEvent(scrollYProgress, 'change', (p) => {
+    tilesRef.current?.style.setProperty('--p', Math.min(1, p / 0.8).toFixed(4));
+  });
   const titleY = useTransform(scrollYProgress, [0, 0.8], ['40%', '0%']);
   const bar = useTransform(scrollYProgress, [0.8, ENTER_AT], [0, 1]);
 
@@ -39,23 +45,31 @@ export default function NextProject({ project }) {
   return (
     <section ref={ref} className="next-project" aria-label={`${t.nextProject}: ${project.title}`}>
       <div className="next-project-sticky">
-        <motion.button
+        <button
           type="button"
-          className="next-project-media"
-          style={reduceMotion ? undefined : { clipPath }}
+          className="next-project-media next-project-tiles"
+          ref={tilesRef}
           onClick={enter}
           data-cursor-text="VIEW"
           aria-label={`${t.nextProject}: ${project.title}`}
+          style={{ '--p': reduceMotion ? 1 : 0, '--cols': COLS, '--rows': ROWS, '--img': `url("${sizedSrc(project.coverImage, window.innerWidth * (window.devicePixelRatio || 1))}")`, '--pos': project.coverPosition || 'center' }}
         >
-          <motion.img
-            src={sizedSrc(project.coverImage, window.innerWidth * (window.devicePixelRatio || 1))}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            style={{ ...(reduceMotion ? {} : { scale }), objectPosition: project.coverPosition || 'center' }}
-          />
+          {Array.from({ length: COLS * ROWS }, (_, i) => {
+            const c = i % COLS;
+            const r = Math.floor(i / COLS);
+            return (
+              <span
+                key={i}
+                className="tile"
+                style={{
+                  '--d': (((c + r) / (COLS + ROWS - 2)) * 0.6).toFixed(3),
+                  backgroundPosition: `${(c / (COLS - 1)) * 100}% ${(r / (ROWS - 1)) * 100}%`,
+                }}
+              />
+            );
+          })}
           <span className="next-project-shade" />
-        </motion.button>
+        </button>
         <motion.div className="next-project-title" style={reduceMotion ? undefined : { y: titleY }} aria-hidden="true">
           <span>{t.nextProject}</span>
           <strong>{project.title}</strong>

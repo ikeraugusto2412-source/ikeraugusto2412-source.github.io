@@ -136,6 +136,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, __dirname, 'VITE_')
   return {
     plugins: [react(), siteMeta(env.VITE_SITE_URL)],
+    // demo worktree: node_modules is a link to the main project's
+    server: { fs: { allow: ['..'] } },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),

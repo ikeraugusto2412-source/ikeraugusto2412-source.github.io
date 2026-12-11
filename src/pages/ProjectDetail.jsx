@@ -26,6 +26,7 @@ import palettes from '../data/palettes.json';
 import { sizedSrc } from '../lib/images';
 import CinemaVideoPlayer from '../components/CinemaVideoPlayer';
 import FootballArchive from '../components/FootballArchive';
+import ElasticTitle from '../components/demo/ElasticTitle';
 import { FestaHero, Cercavila, FestaGrid } from '../components/FestaMajor';
 import GalleryIntroTransition from '../components/GalleryIntroTransition';
 import NotFound from './NotFound';
@@ -241,9 +242,7 @@ export default function ProjectDetail() {
             </div>
 
             <div className="project-title-mask">
-              <h1 className="project-monumental-title">
-                {project.title.toUpperCase()}
-              </h1>
+              <ElasticTitle as="h1" className="project-monumental-title" text={project.title.toUpperCase()} delay={0.2} />
             </div>
           </div>
 

@@ -37,7 +37,7 @@ const barVariants = {
 };
 
 // Curated galleries with diverse aspect ratios & dimensions (like in allintitarvl.framer.website)
-const GALLERIES = [
+export const GALLERIES = [
   {
     id: 'new-york',
     num: '001',

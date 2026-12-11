@@ -1,3 +1,5 @@
+import { FocusMedia } from '../components/demo/FocusHover';
+import ElasticTitle from '../components/demo/ElasticTitle';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useSpring } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -222,7 +224,7 @@ export default function Works() {
               <div className="swagg-work-group">
                 <div className="swagg-title-wrap">
                   <h1 className="swagg-main-title">
-                    <SplitReveal text="WORK" delay={0.1} />
+                    <ElasticTitle text="WORK" delay={0.1} />
                   </h1>
                   <DrawLine trigger="inView" duration={550} delay={250} className="draw-line--accent" />
                 </div>
@@ -316,7 +318,7 @@ export default function Works() {
                             </div>
                           </div>
 
-                          <div className={`swagg-card-media-wrap span-${cell.span}`}>
+                          <FocusMedia className={`swagg-card-media-wrap span-${cell.span}`}>
                             <Photo
                               src={item.coverImage}
                               sizes="(max-width: 768px) 100vw, 50vw"
@@ -329,7 +331,7 @@ export default function Works() {
                             <div className="swagg-card-hover-overlay">
                               <span className="swagg-card-view-badge">[VIEW]</span>
                             </div>
-                          </div>
+                          </FocusMedia>
                         </Link>
                       </motion.div>
                     );

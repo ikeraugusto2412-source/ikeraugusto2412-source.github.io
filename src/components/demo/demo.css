@@ -1,0 +1,113 @@
+/* ── Demo: shared effects (elastic lettering, viewfinder brackets, focus) ── */
+
+/* Elastic lettering */
+.elastic-title {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.elastic-letter {
+  display: inline-block;
+}
+
+/* As a heading it is a block, so it keeps its line and its text-align */
+h1.elastic-title,
+h2.elastic-title {
+  display: block;
+}
+
+.elastic-letter-inner {
+  --stretch: 1;
+  display: inline-block;
+  transform-origin: 50% 0;
+  transform: scaleY(var(--stretch));
+  transition: transform 0.55s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+
+/* Viewfinder brackets ("lock-on"): four corners that snap tight on hover, like focus locking.
+   Applied to the main buttons and the Works covers. */
+.about-bio-cta,
+.contact-btn-ghost,
+.form-submit-btn,
+.swagg-card-media-wrap,
+.next-project-media {
+  position: relative;
+}
+
+.about-bio-cta::after,
+.contact-btn-ghost::after,
+.form-submit-btn::after,
+.swagg-card-media-wrap::after {
+  --vf: 14px;
+  --vf-w: 2px;
+  --vf-out: -10px;
+  content: '';
+  position: absolute;
+  inset: var(--vf-out);
+  pointer-events: none;
+  opacity: 0;
+  color: #fff;
+  background:
+    linear-gradient(currentColor, currentColor) top left / var(--vf) var(--vf-w) no-repeat,
+    linear-gradient(currentColor, currentColor) top left / var(--vf-w) var(--vf) no-repeat,
+    linear-gradient(currentColor, currentColor) top right / var(--vf) var(--vf-w) no-repeat,
+    linear-gradient(currentColor, currentColor) top right / var(--vf-w) var(--vf) no-repeat,
+    linear-gradient(currentColor, currentColor) bottom left / var(--vf) var(--vf-w) no-repeat,
+    linear-gradient(currentColor, currentColor) bottom left / var(--vf-w) var(--vf) no-repeat,
+    linear-gradient(currentColor, currentColor) bottom right / var(--vf) var(--vf-w) no-repeat,
+    linear-gradient(currentColor, currentColor) bottom right / var(--vf-w) var(--vf) no-repeat;
+  transition: inset 0.38s cubic-bezier(0.34, 1.6, 0.5, 1), opacity 0.2s ease;
+  z-index: 3;
+}
+
+/* Inside the covers the corners sit on the photo */
+.swagg-card-media-wrap::after {
+  --vf: 22px;
+  --vf-out: 34px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-bio-cta:hover::after,
+  .contact-btn-ghost:hover::after,
+  .form-submit-btn:hover::after {
+    --vf-out: -5px;
+    opacity: 1;
+  }
+  .swagg-grid-card:hover .swagg-card-media-wrap::after {
+    --vf-out: 16px;
+    opacity: 1;
+  }
+}
+
+.about-bio-cta:focus-visible::after,
+.contact-btn-ghost:focus-visible::after,
+.form-submit-btn:focus-visible::after {
+  --vf-out: -5px;
+  opacity: 1;
+}
+
+/* Quadtree focus canvas over a cover */
+.focus-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 2;
+}
+
+.focus-canvas.is-on {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elastic-letter-inner,
+  .about-bio-cta::after,
+  .contact-btn-ghost::after,
+  .form-submit-btn::after,
+  .swagg-card-media-wrap::after {
+    transition: none;
+  }
+}

@@ -47,6 +47,8 @@ export const translations = {
       close: 'Close',
     },
     nav: {
+      videos: 'Videos',
+      exhibition: 'Exhibition',
       langGroup: 'Language selector',
       langToggle: 'Switch language between Spanish and English',
       arrowLabel: 'Go to this section',
@@ -564,6 +566,8 @@ export const translations = {
       close: 'Cerrar',
     },
     nav: {
+      videos: 'Vídeos',
+      exhibition: 'Exposición',
       langGroup: 'Selector de idioma',
       langToggle: 'Cambiar idioma entre español e inglés',
       arrowLabel: 'Ir a esta sección',
