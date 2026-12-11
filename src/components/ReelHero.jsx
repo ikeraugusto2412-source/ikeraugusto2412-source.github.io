@@ -3,9 +3,8 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import useIntroReady from '../lib/introGate';
-import { EASE, DUR, RISE } from './motion/tokens';
+import { EASE, DUR } from './motion/tokens';
 import { GALLERIES } from './PlaybookHero';
-import ElasticTitle from './demo/ElasticTitle';
 import { Reelbend } from '../vendor/reelbend/adapters/react/Reelbend.js';
 import { configurationContract } from '../vendor/reelbend/src/configuration.js';
 import '../vendor/reelbend/src/styles.css';
@@ -30,8 +29,8 @@ export default function ReelHero() {
     return configurationContract.toRuntimeOptions(
       configurationContract.normalize({
         imageCount: n,
-        frameWidth: 470,
-        frameHeight: 314,
+        frameWidth: 660,
+        frameHeight: 440,
         corners: 4,
         wave: 45,
         scrollBend: 75,
@@ -68,13 +67,6 @@ export default function ReelHero() {
 
   return (
     <motion.div className="reel-stage reel-stage--tweakit" initial="hidden" animate={introReady ? 'visible' : 'hidden'}>
-      <motion.header
-        className="reel-head"
-        variants={{ hidden: { opacity: 0, y: RISE }, visible: { opacity: 1, y: 0, transition: { duration: DUR.slow, ease: EASE } } }}
-      >
-        <span className="reel-brand">IK®</span>
-        <ElasticTitle as="h2" className="reel-title" text={es ? 'EL CARRETE' : 'THE REEL'} play={introReady} delay={0.1} />
-      </motion.header>
 
       <div className="reel-film">
         {introReady && <Reelbend ref={filmRef} options={options} style={{ height: '100%' }} />}

@@ -225,4 +225,7 @@
 
 .reel-stage--tweakit {
   cursor: default;
+  /* no title: the film takes the screen between the top bar and the caption */
+  grid-template-rows: 1fr auto auto;
+  padding-top: clamp(70px, 9vh, 96px);
 }
