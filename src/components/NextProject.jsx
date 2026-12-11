@@ -1,3 +1,4 @@
+import ElasticTitle from './demo/ElasticTitle';
 import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
@@ -72,7 +73,7 @@ export default function NextProject({ project }) {
         </button>
         <motion.div className="next-project-title" style={reduceMotion ? undefined : { y: titleY }} aria-hidden="true">
           <span>{t.nextProject}</span>
-          <strong>{project.title}</strong>
+          <ElasticTitle as="strong" text={project.title} />
           {project.subtitle && <em>{project.subtitle}</em>}
         </motion.div>
         <div className="next-project-bar" aria-hidden="true">

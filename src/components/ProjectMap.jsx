@@ -1,3 +1,4 @@
+import ElasticTitle from './demo/ElasticTitle';
 import React, { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -80,7 +81,7 @@ export default function ProjectMap() {
   return (
     <section className="project-map" aria-label={t.mapTitle}>
       <div className="project-map-head">
-        <h2>{t.mapTitle}</h2>
+        <ElasticTitle as="h2" text={t.mapTitle} />
         <span>{t.mapHint}</span>
       </div>
       <div className="project-map-frame" onPointerLeave={(e) => e.pointerType === 'mouse' && setActive(null)}>

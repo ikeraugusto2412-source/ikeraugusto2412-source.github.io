@@ -1,3 +1,4 @@
+import ElasticTitle from '../components/demo/ElasticTitle';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import PageTransition from '../components/PageTransition';
@@ -108,26 +109,8 @@ export default function About() {
             </motion.span>
 
             <div className="about-hero-heading">
-              <div style={{ overflow: 'hidden' }}>
-                <motion.h1
-                  className="about-h1-line"
-                  initial={{ y: '110%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-                >
-                  IKER
-                </motion.h1>
-              </div>
-              <div style={{ overflow: 'hidden' }}>
-                <motion.h1
-                  className="about-h1-line about-h1-italic"
-                  initial={{ y: '110%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.23 }}
-                >
-                  Augusto.
-                </motion.h1>
-              </div>
+              <ElasticTitle as="h1" className="about-h1-line" text="IKER" delay={0.15} />
+              <ElasticTitle as="h1" className="about-h1-line about-h1-italic" text="Augusto." delay={0.4} />
             </div>
 
             <motion.div
@@ -208,7 +191,7 @@ export default function About() {
         <section className="about-services container">
           <div className="about-services-header">
             <FadeIn delay={0}><span className="about-tag">{dict.about.servicesTag}</span></FadeIn>
-            <Reveal delay={0.1} underline><h2 className="about-services-title">{dict.about.servicesTitle}</h2></Reveal>
+            <Reveal delay={0.1} underline><ElasticTitle as="h2" className="about-services-title" text={dict.about.servicesTitle} /></Reveal>
           </div>
           <div className="about-services-grid">
             {dict.about.services.map(({ num, title, desc }, i) => (

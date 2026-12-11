@@ -12,7 +12,8 @@
 
 /* As a heading it is a block, so it keeps its line and its text-align */
 h1.elastic-title,
-h2.elastic-title {
+h2.elastic-title,
+strong.elastic-title {
   display: block;
 }
 

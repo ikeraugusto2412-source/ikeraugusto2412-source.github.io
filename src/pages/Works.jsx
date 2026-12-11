@@ -1,4 +1,3 @@
-import { FocusMedia } from '../components/demo/FocusHover';
 import ElasticTitle from '../components/demo/ElasticTitle';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useSpring } from 'framer-motion';
@@ -318,7 +317,7 @@ export default function Works() {
                             </div>
                           </div>
 
-                          <FocusMedia className={`swagg-card-media-wrap span-${cell.span}`}>
+                          <div className={`swagg-card-media-wrap span-${cell.span}`}>
                             <Photo
                               src={item.coverImage}
                               sizes="(max-width: 768px) 100vw, 50vw"
@@ -331,7 +330,7 @@ export default function Works() {
                             <div className="swagg-card-hover-overlay">
                               <span className="swagg-card-view-badge">[VIEW]</span>
                             </div>
-                          </FocusMedia>
+                          </div>
                         </Link>
                       </motion.div>
                     );
