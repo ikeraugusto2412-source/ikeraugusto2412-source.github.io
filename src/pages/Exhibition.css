@@ -15,3 +15,9 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* The site's top bar sits over the panel's corner: start the panel's buttons below it */
+.hall-full .hallway-gallery:not(.is-narrow) .hallway-gallery__bar {
+  padding-top: calc(var(--safe-top, 0px) + 92px);
+  padding-right: 20px;
+}
