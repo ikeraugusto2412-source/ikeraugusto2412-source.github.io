@@ -29,8 +29,8 @@ export default function ReelHero() {
     return configurationContract.toRuntimeOptions(
       configurationContract.normalize({
         imageCount: n,
-        frameWidth: 600,
-        frameHeight: 400,
+        frameWidth: 560,
+        frameHeight: 373,
         corners: 4,
         wave: 45,
         scrollBend: 75,
