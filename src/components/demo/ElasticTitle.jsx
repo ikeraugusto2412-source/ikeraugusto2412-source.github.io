@@ -1,13 +1,45 @@
-import React, { useRef } from 'react';
+import React, { useMemo, useRef } from 'react';
 import { motion } from 'framer-motion';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
+import ElasticLettering from '../../vendor/elastic-lettering/adapters/react/ElasticLettering.js';
+import '../../vendor/elastic-lettering/src/styles.css';
 import './demo.css';
+
+// Text the Tweakit alphabet draws well: capitals, digits, Spanish accents and a few signs
+const DRAWABLE = /^[A-ZÁÉÍÓÚÜÑ0-9 .!?-]+$/;
+
+/*
+ * Uppercase titles use Tweakit's Elastic Lettering (src/vendor/elastic-lettering, licensed for
+ * website use; accented capitals added): tall geometric letters that bounce in and stretch
+ * under the pointer. Mixed-case titles (e.g. the italic "Augusto.") keep the version below.
+ */
+function TweakitTitle({ text, as, className, play, delay, align }) {
+  const Tag = as;
+  const options = useMemo(() => ({ text, ink: '#ffffff', width: 1800, height: 1000, stretch: 1, bounce: 0.65, stagger: 90 }), [text]);
+  return (
+    <Tag className={`elastic-title elastic-title--tweakit elastic-title--${align} ${className}`}>
+      <span className="elastic-title-sr">{text}</span>
+      {play && (
+        // The runtime stretches the letters to fill the box, so the box keeps the design's
+        // proportion: about a quarter of the line height per character
+        <span className="elastic-title-box" style={{ width: `min(100%, ${(text.length * 0.34).toFixed(2)}em)` }} aria-hidden="true">
+          <ElasticLettering options={options} style={{ width: '100%', height: '100%' }} />
+        </span>
+      )}
+    </Tag>
+  );
+}
 
 /*
  * Elastic lettering: the letters drop in one at a time with a bounce, and the letters near the
  * pointer stretch downwards and spring back when it moves away.
  */
-export default function ElasticTitle({ text, as = 'span', className = '', play = true, delay = 0 }) {
+export default function ElasticTitle({ text, as = 'span', className = '', play = true, delay = 0, align = 'start' }) {
+  if (DRAWABLE.test(String(text))) return <TweakitTitle text={String(text)} as={as} className={className} play={play} delay={delay} align={align} />;
+  return <NativeTitle text={text} as={as} className={className} play={play} delay={delay} />;
+}
+
+function NativeTitle({ text, as, className, play, delay }) {
   const reduce = usePrefersReducedMotion();
   const ref = useRef(null);
   const Tag = motion[as] ?? motion.span;

@@ -1,13 +1,16 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
+import React, { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageTransition from '../components/PageTransition';
 import Footer from '../components/Footer';
 import ElasticTitle from '../components/demo/ElasticTitle';
-import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { useLanguage } from '../context/LanguageContext';
 import { projects } from '../data/projects';
-import imageMeta from '../data/imageMeta.json';
+import { HallwayGallery } from '../vendor/hallway-gallery/adapters/react/HallwayGallery.js';
+import { configurationContract as hallContract } from '../vendor/hallway-gallery/src/configuration.js';
+import '../vendor/hallway-gallery/src/styles.css';
+import { BreathingPortrait } from '../vendor/breathing-portrait/adapters/react/BreathingPortrait.js';
+import { configurationContract as portraitContract } from '../vendor/breathing-portrait/src/configuration.js';
+import '../vendor/breathing-portrait/src/styles.css';
 import { sizedSrc } from '../lib/images';
 import './Exhibition.css';
 
@@ -34,76 +37,95 @@ const PICKS = [
   ['hugo-bravo', '/assets/hugo-bravo/webp/foto portada 2.webp'],
 ];
 
-function BreathingPortrait({ src }) {
-  const reduce = usePrefersReducedMotion();
-  const COLS = 8;
-  const ROWS = 11;
-  const url = `url("${encodeURI(sizedSrc(src, 1280))}")`;
-  return (
-    <div className={`breathe ${reduce ? 'is-still' : ''}`} aria-hidden="true">
-      <div className="breathe-wall" style={{ '--cols': COLS, '--rows': ROWS }}>
-        {Array.from({ length: COLS * ROWS }, (_, i) => {
-          const c = i % COLS;
-          const r = Math.floor(i / COLS);
-          return (
-            <span
-              key={i}
-              className="breathe-tile"
-              style={{
-                backgroundImage: url,
-                backgroundPosition: `${(c / (COLS - 1)) * 100}% ${(r / (ROWS - 1)) * 100}%`,
-                animationDelay: `${(-((c * 0.37 + r * 0.61) % 1) * 6).toFixed(2)}s`,
-                '--tilt': `${(((c * 7 + r * 3) % 5) - 2) * 1.6}deg`,
-              }}
-            />
-          );
-        })}
-      </div>
-    </div>
+/* Tweakit Breathing Portrait (src/vendor/breathing-portrait, licensed for website use). Its field
+   is position: fixed; the intro section is transformed, so the field fills the section only. */
+function Portrait({ src, alt }) {
+  const options = useMemo(
+    () =>
+      portraitContract.toRuntimeOptions(
+        portraitContract.normalize({
+          imageUrl: encodeURI(sizedSrc(src, 1280)),
+          imageAlt: alt,
+          focalX: 50,
+          focalY: 62,
+          tileWidth: 104,
+          tileHeight: 104,
+          gap: 4,
+          seamColor: '#070707',
+          mode: 'continuous',
+          depth: 80,
+          speed: 1.2,
+        }),
+      ),
+    [src, alt],
   );
+  return <BreathingPortrait className="expo-portrait" options={options} />;
 }
 
 export default function Exhibition() {
   const { language, localePath } = useLanguage();
   const navigate = useNavigate();
   const es = language === 'es';
-  const hallRef = useRef(null);
-  const worldRef = useRef(null);
-  const [vw, setVw] = useState(1440);
-
-  useLayoutEffect(() => {
-    const r = () => setVw(window.innerWidth);
-    r();
-    window.addEventListener('resize', r);
-    return () => window.removeEventListener('resize', r);
-  }, []);
-
-  // Corridor geometry (px). Narrow screens get a narrower, lower corridor.
-  const CW = vw < 700 ? 520 : 1100;
-  const CH = vw < 700 ? 560 : 640;
-  const GAP = vw < 700 ? 520 : 640;
-  const L = GAP * (PICKS.length / 2 + 1.5);
-  const { scrollYProgress } = useScroll({ target: hallRef, offset: ['start start', 'end end'] });
-  const camZ = useTransform(scrollYProgress, [0, 1], [0, L - GAP * 0.9]);
-  const sway = useTransform(scrollYProgress, (p) => Math.sin(p * Math.PI * 3) * 3);
-  useMotionValueEvent(camZ, 'change', () => {});
-
   const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
   const t = {
     tag: es ? '[ EXPOSICIÓN ]' : '[ EXHIBITION ]',
     title: es ? 'EXPOSICIÓN' : 'EXHIBITION',
     desc: es
-      ? 'Las fotos que mejor me representan, colgadas como en una galería. Baja para recorrer el pasillo; toca una foto para ver su serie.'
-      : 'The photographs that best represent me, hung as in a gallery. Scroll to walk the hallway; tap a photo to see its series.',
-    end: es ? 'Fin de la exposición' : 'End of the exhibition',
-    all: es ? 'Ver todo el trabajo' : 'See all the work',
+      ? 'Las fotos que mejor me representan, colgadas como en una galería. Recorre el pasillo con la rueda o arrastrando; toca una foto para verla de cerca y entrar en su serie.'
+      : 'The photographs that best represent me, hung as in a gallery. Walk the hallway with the wheel or by dragging; tap a photo to see it close up and open its series.',
   };
+
+  // Tweakit Hallway Gallery (src/vendor/hallway-gallery, licensed for website use): framed prints,
+  // no prices; the panel's button opens the photo's series instead of adding to a cart.
+  const options = useMemo(
+    () =>
+      hallContract.toRuntimeOptions(
+        hallContract.normalize({
+          artworkCount: PICKS.length,
+          imageUrls: PICKS.map(([, src]) => encodeURI(sizedSrc(src, 1280))),
+          imageAlt: PICKS.map(([id]) => byId[id]?.title ?? ''),
+          imageFit: 'natural',
+          display: 'framed',
+          frameColor: '#1c1b19',
+          wallLabels: true,
+          offerCanvas: false,
+          offerWhiteCanvas: false,
+          offerFramed: true,
+          offerFloat: false,
+        }),
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+  const artworks = PICKS.map(([id]) => {
+    const p = byId[id];
+    const cat = p && (typeof p.category === 'object' ? p.category[language] || p.category.en : p.category);
+    return {
+      title: p?.title ?? '',
+      meta: [p?.location?.split(',')[0], p?.year].filter(Boolean).join(' · '),
+      description: [cat, typeof p?.description === 'object' ? p.description[language] || p.description.en : p?.description].filter(Boolean),
+    };
+  });
+  const shop = useMemo(
+    () => ({
+      labels: {
+        add: es ? 'Ver la serie' : 'See the series',
+        added: es ? 'Abriendo…' : 'Opening…',
+        close: es ? 'Cerrar' : 'Close',
+        view: es ? 'Ver' : 'View',
+        gallery: es ? 'Pasillo de la exposición' : 'Exhibition hallway',
+        finish: es ? 'Acabado' : 'Finish',
+        finishes: { canvas: 'Canvas', 'white-canvas': 'White canvas', framed: es ? 'Enmarcada' : 'Framed', float: 'Float' },
+      },
+    }),
+    [es],
+  );
 
   return (
     <PageTransition>
       <div className="expo-page">
         <section className="expo-intro">
-          <BreathingPortrait src={PORTRAIT} />
+          <Portrait src={PORTRAIT} alt="Hugo Bravo" />
           <div className="expo-intro-copy">
             <span className="expo-tag">{t.tag}</span>
             <ElasticTitle as="h1" className="expo-title" text={t.title} delay={0.2} />
@@ -111,52 +133,17 @@ export default function Exhibition() {
           </div>
         </section>
 
-        <section ref={hallRef} className="hall" style={{ height: `${PICKS.length * 55 + 120}vh` }}>
-          <div className="hall-sticky">
-            <motion.div className="hall-world" ref={worldRef} style={{ z: camZ, rotateY: sway, '--cw': `${CW}px`, '--ch': `${CH}px`, '--len': `${L}px` }}>
-              <div className="hall-wall hall-wall--left" />
-              <div className="hall-wall hall-wall--right" />
-              <div className="hall-floor" />
-              <div className="hall-ceiling" />
-              <div className="hall-end" style={{ transform: `translate3d(-50%, -50%, ${-L}px)` }}>
-                <span>{t.end}</span>
-                <button type="button" className="about-bio-cta" onClick={() => navigate(localePath('/works'))}>
-                  {t.all} →
-                </button>
-              </div>
-              {PICKS.map(([id, src], i) => {
-                const meta = imageMeta[src];
-                const ratio = meta ? meta[0] / meta[1] : 1.5;
-                const h = (vw < 700 ? 230 : 300) * (ratio < 1 ? 1.15 : 1);
-                const w = Math.min(h * ratio, vw < 700 ? 300 : 440);
-                const side = i % 2 === 0 ? -1 : 1;
-                const z = -(GAP * 0.9 + Math.floor(i / 2) * GAP + (side > 0 ? GAP * 0.45 : 0));
-                const p = byId[id];
-                return (
-                  <button
-                    key={src}
-                    type="button"
-                    className="hall-art"
-                    style={{
-                      width: w,
-                      height: h,
-                      transform: `translate3d(${side * (CW / 2 - 4) - w / 2}px, ${-h / 2 - 20}px, ${z}px) rotateY(${side * -90}deg)`,
-                    }}
-                    onClick={() => p && navigate(localePath(`/project/${id}`))}
-                    aria-label={p?.title}
-                  >
-                    <img src={encodeURI(sizedSrc(src, 1280))} alt="" loading="lazy" draggable="false" />
-                    <span className="hall-plate">
-                      <b>{p?.title}</b>
-                      <small>
-                        {p?.location?.split(',')[0]} · {p?.year}
-                      </small>
-                    </span>
-                  </button>
-                );
-              })}
-            </motion.div>
-          </div>
+        <section className="hall-tweakit">
+          <HallwayGallery
+            options={options}
+            shop={shop}
+            artworks={artworks}
+            style={{ height: '100svh' }}
+            onAdd={(e) => {
+              const id = PICKS[e?.detail?.index ?? e?.index]?.[0];
+              if (id) setTimeout(() => navigate(localePath(`/project/${id}`)), 350);
+            }}
+          />
         </section>
         <Footer />
       </div>

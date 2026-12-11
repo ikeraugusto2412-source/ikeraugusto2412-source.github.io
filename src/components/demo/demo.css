@@ -112,3 +112,29 @@ strong.elastic-title {
     transition: none;
   }
 }
+
+/* Tweakit elastic lettering inside a heading: the box is about one line of the heading's size
+   (plus room for the stretch), so headings keep their font-size as the single size control */
+.elastic-title--tweakit {
+  display: block;
+  position: relative;
+}
+
+.elastic-title-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.elastic-title-box {
+  display: block;
+  height: 1.22em;
+  margin-bottom: -0.2em;
+}
+
+.elastic-title--center .elastic-title-box {
+  margin-inline: auto;
+}

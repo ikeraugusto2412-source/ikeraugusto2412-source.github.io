@@ -1,0 +1,35 @@
+@import "./text-fonts/library.css";
+
+.elastic-lettering {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: transparent;
+  touch-action: pan-y;
+}
+.el__surface {
+  display: block;
+  flex: none;
+  overflow: visible;
+  color: var(--el-ink, #fff);
+}
+.elastic-lettering:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.el__accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (forced-colors: active) {
+  .el__surface { color: CanvasText; }
+}

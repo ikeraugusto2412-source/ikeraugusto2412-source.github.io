@@ -242,7 +242,7 @@ export default function ProjectDetail() {
             </div>
 
             <div className="project-title-mask">
-              <ElasticTitle as="h1" className="project-monumental-title" text={project.title.toUpperCase()} delay={0.2} />
+              <ElasticTitle as="h1" className="project-monumental-title" text={project.title.toUpperCase()} delay={0.2} align="center" />
             </div>
           </div>
 

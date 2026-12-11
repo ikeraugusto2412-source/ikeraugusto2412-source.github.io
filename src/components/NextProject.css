@@ -111,24 +111,101 @@
   text-transform: uppercase;
 }
 
-/* ── Demo: Tile Rise ── */
-.next-project-tiles {
-  display: grid;
-  grid-template-columns: repeat(var(--cols), 1fr);
-  grid-template-rows: repeat(var(--rows), 1fr);
-  perspective: 1400px;
-  background: #050505;
+/* ── Demo: Tweakit Tile Rise faces ── */
+.next-tiles {
+  position: relative;
 }
 
-.next-project-tiles .tile {
-  /* this tile's progress: 0 = hidden below and turned away, 1 = in place */
-  --l: clamp(0, calc((var(--p) - var(--d)) / 0.4), 1);
-  background-image: var(--img);
-  background-size: calc(var(--cols) * 100%) calc(var(--rows) * 100%);
-  transform: translateY(calc((1 - var(--l)) * 70%)) rotateX(calc((1 - var(--l)) * -90deg)) scale(calc(0.85 + var(--l) * 0.15));
-  opacity: calc(var(--l) * 1.4);
-  transform-origin: 50% 100%;
-  backface-visibility: hidden;
-  will-change: transform, opacity;
-  margin: -0.5px; /* no hairlines between tiles once assembled */
+.next-face {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 var(--gutter-left, 5vw) calc(12svh + var(--safe-bottom, 0px));
+  color: #fff;
+}
+
+.next-face--end {
+  background: #0c0c0c;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.next-face-kicker,
+.next-face-hint,
+.next-face-title span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.next-face-big {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 11vw, 10rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.next-face--cover {
+  background: #0c0c0c;
+}
+
+.next-face--cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.next-face-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, transparent 35%, rgba(0, 0, 0, 0.78) 100%);
+}
+
+.next-face-title {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.next-face-title strong {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 10vw, 9rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.next-face-title em {
+  font-family: var(--font-serif, serif);
+  font-size: clamp(1rem, 1.6vw, 1.4rem);
+}
+
+.next-face-enter {
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: none;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
 }
