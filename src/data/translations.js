@@ -1,5 +1,18 @@
 export const translations = {
   en: {
+    vhs: {
+      srTitle: 'Video archive',
+      by: 'A FILM BY IKER AUGUSTO',
+      prev: 'Previous',
+      next: 'Next',
+      play: 'Open the tape',
+      close: 'CLOSE',
+      credit: 'Shot and edited by Iker Augusto.',
+      seeSeries: 'SEE THE SERIES →',
+      seeVideo: 'WATCH THE VIDEO →',
+      timeline: 'Timeline',
+      hint: '[ DRAG, SCROLL OR USE ← → ]',
+    },
     seo: {
       siteName: 'Iker Augusto',
       defaultTitle: 'Iker Augusto — Photographer & Filmmaker',
@@ -519,6 +532,19 @@ export const translations = {
   },
 
   es: {
+    vhs: {
+      srTitle: 'Archivo en vídeo',
+      by: 'UN FILM DE IKER AUGUSTO',
+      prev: 'Anterior',
+      next: 'Siguiente',
+      play: 'Abrir la cinta',
+      close: 'CERRAR',
+      credit: 'Fotografía y edición de Iker Augusto.',
+      seeSeries: 'VER LA SERIE →',
+      seeVideo: 'VER EL VÍDEO →',
+      timeline: 'Línea de tiempo',
+      hint: '[ ARRASTRA, DESLIZA O USA ← → ]',
+    },
     seo: {
       siteName: 'Iker Augusto',
       defaultTitle: 'Iker Augusto — Fotógrafo & Filmmaker',

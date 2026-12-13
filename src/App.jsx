@@ -18,6 +18,7 @@ const About = lazy(() => import('./pages/About'))
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Exhibition = lazy(() => import('./pages/Exhibition'))
+const Archive = lazy(() => import('./pages/Archive'))
 const Works = lazy(() => import('./pages/Works'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const Legal = lazy(() => import('./pages/Legal'))
@@ -134,6 +135,7 @@ function App() {
             <Route key={`${prefix}project`} path={`${prefix}/project/:id`} element={<ProjectDetail />} />,
             <Route key={`${prefix}contact`} path={`${prefix}/contact`} element={<Contact />} />,
             <Route key={`${prefix}expo`} path={`${prefix}/exhibition`} element={<Exhibition />} />,
+            <Route key={`${prefix}archive`} path={`${prefix}/archive`} element={<Archive />} />,
             <Route key={`${prefix}legal`} path={`${prefix}/legal`} element={<Legal />} />,
           ])}
           {DEV && <Route path="/lens" element={<LensExperiment />} />}
