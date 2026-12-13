@@ -22,6 +22,8 @@ export const translations = {
       worksDescription: 'Selected photography and film projects by Iker Augusto.',
       aboutDescription: 'About Iker Augusto: background, way of working and behind-the-scenes archive.',
       contactDescription: 'Get in touch with Iker Augusto for photography and film commissions.',
+      exhibitionDescription: 'A selection of Iker Augusto’s photographs, hung in a 3D gallery.',
+      archiveDescription: 'Videos by Iker Augusto: Norway, HYROX Barcelona and Vie Nuit.',
     },
     errors: {
       title: 'Something went wrong',
@@ -555,6 +557,8 @@ export const translations = {
       worksDescription: 'Selección de proyectos de fotografía y vídeo de Iker Augusto.',
       aboutDescription: 'Sobre Iker Augusto: trayectoria, forma de trabajar y archivo detrás de las cámaras.',
       contactDescription: 'Contacta con Iker Augusto para encargos de fotografía y vídeo.',
+      exhibitionDescription: 'Una selección de fotografías de Iker Augusto, colgadas en una galería en 3D.',
+      archiveDescription: 'Vídeos de Iker Augusto: Noruega, HYROX Barcelona y Vie Nuit.',
     },
     errors: {
       title: 'Algo ha fallado',
