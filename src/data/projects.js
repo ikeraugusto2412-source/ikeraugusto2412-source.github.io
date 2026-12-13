@@ -257,8 +257,8 @@ const allProjects = [
     subtitle: 'Sitges 2025 · From the afternoon to the fire',
     category: { en: 'Festival · Documentary', es: 'Fiestas · Documental' },
     description: {
-      en: 'Sitges’ Festa Major, August 2025, shot from inside the crowd: the colles walking out in the afternoon, the drums, the sunset over the smoke, and the night the beasts and devils fill the streets with fire.',
-      es: 'La Festa Major de Sitges, agosto de 2025, desde dentro de la multitud: las colles saliendo por la tarde, los tambores, el atardecer entre el humo y la noche en que las bestias y los diables llenan las calles de fuego.'
+      en: 'Sitges’ Festa Major, August 2025: from the afternoon parade to the correfoc.',
+      es: 'La Festa Major de Sitges, agosto de 2025: de la cercavila de la tarde al correfoc.',
     },
     // Hero frames (filenames): bull at sunset, the drac in red smoke, a beast in a ring of sparks
     festa: {
@@ -290,8 +290,8 @@ const allProjects = [
       es: 'Vídeo deportivo · Edit de carrera'
     },
     description: {
-      en: 'A race edit following one athlete through HYROX Barcelona: the runs, the SkiErg and rowing, burpees, wall balls and sandbag lunges, from the start line to the finish wall. Shot and graded in 4K.',
-      es: 'Un edit de carrera siguiendo a un atleta durante el HYROX de Barcelona: las carreras, el SkiErg y el remo, burpees, wall balls y zancadas con saco, desde la salida hasta el muro de meta. Rodado y etalonado en 4K.'
+      en: 'A race edit of one athlete at HYROX Barcelona, 2026. Shot and graded in 4K.',
+      es: 'Edit de carrera de un atleta en el HYROX de Barcelona, 2026. Rodado y etalonado en 4K.',
     },
     // Web encodes of the 4K master (master kept on the external drive, not in the repo)
     // For search engines (VideoObject): first published and length
@@ -393,8 +393,8 @@ const allProjects = [
       es: 'Vídeo de evento · Reel DJ'
     },
     description: {
-      en: 'A vertical reel for two DJs during their set at a Barcelona club: the booth, the crowd and the lights, cut to the music. Shot in 4K at 60 fps.',
-      es: 'Un reel vertical para dos DJs durante su sesión en una discoteca de Barcelona: la cabina, el público y las luces, montado al ritmo de la música. Rodado en 4K a 60 fps.'
+      en: 'A vertical reel for two DJs at a Barcelona club, 2026. 4K at 60 fps.',
+      es: 'Reel vertical para dos DJs en una discoteca de Barcelona, 2026. 4K a 60 fps.',
     },
     // Vertical reel, shown in an Instagram-style player. Web encodes of the 4K master
     // For search engines (VideoObject): first published and length
@@ -423,8 +423,8 @@ const allProjects = [
       es: 'Fotografía de Concierto & Música'
     },
     description: {
-      en: 'Atmospheric concert documentation of The Weeknd’s monumental "After Hours til Dawn" stadium show in Barcelona. Captured exclusively on a vintage 2008 Leica D-LUX 4 compact CCD camera, yielding an authentic filmic texture, deep crushed blacks, and vivid analog concert energy.',
-      es: 'Documentación visual del concierto de The Weeknd en Barcelona ("After Hours til Dawn Tour"). Capturado íntegramente con una cámara compacta Leica D-LUX 4 del año 2008 con sensor CCD, aportando una textura cinematográfica y analógica genuina con grano natural y contrastes de luz intensos.'
+      en: 'The Weeknd at the Estadi Olímpic, Barcelona, 2023. Shot on a 2008 Leica D-LUX 4.',
+      es: 'The Weeknd en el Estadi Olímpic de Barcelona, 2023. Hecho con una Leica D-LUX 4 de 2008.',
     },
     coverImage: '/assets/the-weeknd/webp/fotoportada2.webp',
     coverPosition: 'center 88%',
@@ -432,7 +432,7 @@ const allProjects = [
     gridImages: theWeekndGridImages,
     location: 'Estadi Olímpic Lluís Companys · Barcelona, Spain',
     year: '2023',
-    format: 'Leica D-LUX 4 (2008 CCD) · 20 Archival Stills',
+    format: 'Leica D-LUX 4 (2008) · 20 photos',
     instagramPosts: [
       'https://www.instagram.com/p/DczQPh8jfwD/'
     ]
@@ -447,8 +447,8 @@ const allProjects = [
       es: 'Fotoperiodismo & Deporte Solidario'
     },
     description: {
-      en: 'Photojournalistic documentation of Hugo Bravo’s emotional arrival at the Sitges promenade after running 1,250 km from Paris in 36 days to raise funds and awareness in the fight against childhood cancer for Hospital Sant Joan de Déu and Fundación Antonio Cabré.',
-      es: 'Documentación fotoperiodística de la emotiva llegada de Hugo Bravo al paseo de Sitges tras recorrer a pie más de 1.250 km desde París en 36 días para recaudar fondos y concienciar en la lucha contra el cáncer infantil a favor del Hospital Sant Joan de Déu y la Fundación Antonio Cabré.'
+      en: 'Hugo Bravo ran 1,250 km from Paris to Sitges in 36 days to raise money against childhood cancer, for Hospital Sant Joan de Déu and Fundación Antonio Cabré. These are the photos of his arrival on the Sitges seafront, 2026.',
+      es: 'Hugo Bravo recorrió 1.250 km a pie desde París hasta Sitges en 36 días para recaudar fondos contra el cáncer infantil, a favor del Hospital Sant Joan de Déu y la Fundación Antonio Cabré. Estas son las fotos de su llegada al paseo de Sitges, 2026.',
     },
     // Portada para la galería
     coverImage: '/assets/hugo-bravo/webp/foto portada 2.webp',
@@ -467,14 +467,14 @@ const allProjects = [
     id: 'tour-de-france',
     type: 'photo',
     title: 'Tour de France',
-    subtitle: 'Peloton in Motion · Sitges Stage',
+    subtitle: 'Sitges · 2026',
     category: {
       en: 'Sports & Action',
       es: 'Fotografía Deportiva & Acción'
     },
     description: {
-      en: 'High-speed sports documentation capturing the raw intensity, speed, and vibrant coastal atmosphere as the Tour de France peloton surges through Sitges.',
-      es: 'Documentación deportiva de alta velocidad que captura la intensidad, el esfuerzo y la atmósfera mediterránea del paso del pelotón del Tour de Francia por Sitges.'
+      en: 'The Tour de France peloton passing through Sitges, 2026.',
+      es: 'El paso del pelotón del Tour de Francia por Sitges, 2026.',
     },
     coverImage: '/assets/tour-de-france/webp/_6M21261.webp',
     playbookCover: '/assets/tour-de-france/webp/portada1.webp',
@@ -496,8 +496,8 @@ const allProjects = [
       es: 'Fotografía de Producto'
     },
     description: {
-      en: 'Personal product photography series around the Salomon Huck Knife Pro S/LAB Equipe 2026 Snowboard — an ultra-limited edition engineered for elite competition at the Milano 2026 Olympic Winter Games.',
-      es: 'Serie personal de fotografía de producto sobre la tabla Salomon Huck Knife Pro S/LAB Equipe 2026 Snowboard: edición limitada desarrollada para la alta competición de los Juegos Olímpicos de Invierno Milán 2026.'
+      en: 'Product photos of the Salomon Huck Knife Pro S/LAB Equipe 2026 snowboard, Milano 2026 Olympic edition.',
+      es: 'Fotos de producto de la tabla Salomon Huck Knife Pro S/LAB Equipe 2026, edición de los Juegos Olímpicos de Milán 2026.',
     },
     coverImage: '/assets/salomon/webp/portada.webp',
     coverPosition: 'center 55%',
@@ -512,14 +512,14 @@ const allProjects = [
     id: 'norway',
     type: 'video',
     title: 'Norway',
-    subtitle: 'Video Blog & Nordic Archival Series',
+    subtitle: 'Vlog · 2026',
     category: {
       en: 'Cinematography · Video Blog',
       es: 'Cinematografía · Video Blog'
     },
     description: {
-      en: 'A cinematic video blog capturing the raw scale of Norwegian fjords, winding northern highways, and quiet moments in the Scandinavian wilderness. Accompanied by the complete photographic collection.',
-      es: 'Un video blog cinematográfico que captura la escala de los fiordos noruegos, carreteras del norte y momentos de calma en la naturaleza escandinava. Acompañado de la serie fotográfica completa.'
+      en: 'A vlog and photos from a trip through Norway, 2026. Shot in 4K.',
+      es: 'Vlog y fotos de un viaje por Noruega, 2026. Rodado en 4K.',
     },
     // Web encodes of the 4K master (kept outside public/, see originals/README.md): the player
     // starts at the level that suits the screen and the viewer can switch in Settings › Quality
@@ -533,7 +533,7 @@ const allProjects = [
     gridImages: norwayGridImages,
     location: 'Norway / Scandinavia',
     year: '2026',
-    format: '4K Cinema Vlog + 30 Archival Stills',
+    format: '4K vlog + 30 photos',
     instagramPosts: [
       'https://www.instagram.com/reel/Dc_dsFjKlWR/'
     ]
@@ -542,14 +542,14 @@ const allProjects = [
     id: 'london',
     type: 'photo',
     title: 'London',
-    subtitle: 'Urban & Street Architecture',
+    subtitle: 'Street · 2025–2026',
     category: {
       en: 'Street Photography',
       es: 'Fotografía Callejera'
     },
     description: {
-      en: 'Atmospheric street captures, damp pavements, towering brutalist and contemporary glass facades, documenting the subtle motion of London life.',
-      es: 'Capturas urbanas de atmósfera, asfalto húmedo, arquitectura brutalista y rascacielos contemporáneos que documentan el pulso sutil de Londres.'
+      en: 'Street and architecture photography in London, 2025–2026.',
+      es: 'Fotografía de calle y arquitectura en Londres, 2025–2026.',
     },
     // Portada para la galería
     coverImage: '/assets/london/webp/foto portada 2.webp',
@@ -558,7 +558,7 @@ const allProjects = [
     gridImages: londonGridImages,
     location: 'London, United Kingdom',
     year: '2025–2026',
-    format: 'Curated Street Series',
+    format: 'Street series',
     instagramPosts: [
       'https://www.instagram.com/p/DWYzl03gltx/'
     ]
@@ -567,20 +567,20 @@ const allProjects = [
     id: 'new-york',
     type: 'photo',
     title: 'New York',
-    subtitle: 'Street Photography',
+    subtitle: 'Street · 2024–2025',
     category: {
       en: 'Street Photography',
       es: 'Fotografía Callejera'
     },
     description: {
-      en: 'Capturing the raw energy, towering architecture, and fleeting moments of life on the streets of New York City.',
-      es: 'Capturando la energía bruta, la imponente arquitectura y los momentos fugaces de la vida en las calles de la ciudad de Nueva York.'
+      en: 'Street photography in New York, 2024–2025.',
+      es: 'Fotografía de calle en Nueva York, 2024–2025.',
     },
     coverImage: '/assets/ny/portada.webp',
     gridImages: nyGridImages,
     location: 'New York City, USA',
     year: '2024–2025',
-    format: 'Street Photography / Archive',
+    format: 'Street photography',
     instagramPosts: [
       'https://www.instagram.com/p/DQw4D91jbT0/',
       'https://www.instagram.com/p/DPtjZqLAnGp/'

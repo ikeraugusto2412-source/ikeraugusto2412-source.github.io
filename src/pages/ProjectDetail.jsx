@@ -154,7 +154,7 @@ export default function ProjectDetail() {
               ? `${dict.reel.label} · ${project.location}`
               : project.videoUrl && !galleryImages.length
               ? `${project.category[language] || project.category.en} · ${project.year}`
-              : `${project.gridImages ? project.gridImages.length : '30'} ${dict.projectDetail.photographs} · ${dict.projectDetail.archivalSeries}`
+              : `${project.gridImages ? project.gridImages.length : '30'} ${dict.projectDetail.photographs} · ${project.year}`
           }
           previewImages={
             project.gridImages && project.gridImages.length > 0
