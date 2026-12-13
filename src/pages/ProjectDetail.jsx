@@ -327,6 +327,11 @@ export default function ProjectDetail() {
         {project.festa ? (
           <>
             <Cercavila images={galleryImages} parade={project.festa.parade} onOpen={openLightbox} />
+            {galleryImages.length > 3 && (
+              <div className="project-book-row">
+                <PhotoBookTeaser project={project} count={galleryImages.length} label={dict.projectDetail.bookOpen} onOpen={() => setBookOpen(true)} />
+              </div>
+            )}
             <FestaGrid
               ref={galleryRef}
               images={shownImages}
@@ -335,6 +340,11 @@ export default function ProjectDetail() {
               onOpen={openLightbox}
               toolbar={<GalleryPalette palette={palette} tone={tone} onTone={(t) => setToneOf({ id, tone: t })} />}
             />
+            {galleryImages.length > 3 && (
+              <div className="project-book-row project-book-row--end">
+                <PhotoBookTeaser project={project} count={galleryImages.length} label={dict.projectDetail.bookEndCta} onOpen={() => setBookOpen(true)} />
+              </div>
+            )}
           </>
         ) : project.matches ? (
           <FootballArchive highlights={project.highlights} matches={project.matches} clubName={project.title} byTeam={project.albumsByTeam} onOpen={openLightbox} />
