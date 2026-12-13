@@ -95,13 +95,14 @@ export function jsonLdFor(base, pagePath, lang) {
     if (video && project.videoMeta) {
       graph.push({
         '@type': 'VideoObject',
-        name: project.title,
+        name: `${project.title} — Iker Augusto`,
         description,
         thumbnailUrl: [abs(base, project.reel?.poster ?? project.coverImage)],
         uploadDate: project.videoMeta.uploadDate,
         duration: project.videoMeta.duration,
         contentUrl: abs(base, video),
-        embedUrl: url,
+        // the page that plays it (embedUrl would have to be a bare player, which there isn't)
+        url,
         inLanguage: lang,
         ...credit,
         author: { '@id': person },

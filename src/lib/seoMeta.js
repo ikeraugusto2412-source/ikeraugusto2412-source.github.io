@@ -41,7 +41,9 @@ export function metaFor(path, lang) {
   const projectId = path.match(/^\/project\/([^/]+)$/)?.[1];
   const project = projectId && projects.find((p) => p.id === projectId);
   if (project) {
-    return page(project.title, project.description?.[lang] ?? project.description?.en, projectOgImage(project.id));
+    // The gallery's own short text, then who made it, so searches for the name find every gallery
+    const text = project.description?.[lang] ?? project.description?.en ?? '';
+    return page(project.title, `${text} ${dict.seo.byline}`.trim(), projectOgImage(project.id));
   }
   return { ...page(dict.projectDetail.pageNotFound, dict.seo.defaultDescription), found: false };
 }

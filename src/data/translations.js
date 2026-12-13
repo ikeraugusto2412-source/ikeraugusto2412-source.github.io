@@ -18,7 +18,8 @@ export const translations = {
     seo: {
       siteName: 'Iker Augusto',
       defaultTitle: 'Iker Augusto — Photographer & Filmmaker',
-      defaultDescription: 'Portfolio of Iker Augusto, photographer and filmmaker specialising in portraits, landscapes and documentaries. Author-driven visual work with a cinematic look.',
+      defaultDescription: 'Iker Augusto, photographer and filmmaker based in Sitges (Barcelona): football, street, concerts, events and video.',
+      byline: 'By Iker Augusto, photographer and filmmaker in Sitges (Barcelona).',
       worksDescription: 'Selected photography and film projects by Iker Augusto.',
       aboutDescription: 'About Iker Augusto: background, way of working and behind-the-scenes archive.',
       contactDescription: 'Get in touch with Iker Augusto for photography and film commissions.',
@@ -553,7 +554,8 @@ export const translations = {
     seo: {
       siteName: 'Iker Augusto',
       defaultTitle: 'Iker Augusto — Fotógrafo & Filmmaker',
-      defaultDescription: 'Portfolio de Iker Augusto, fotógrafo y filmmaker especializado en retrato, paisaje y documentales. Trabajo visual de autor con estética cinematográfica.',
+      defaultDescription: 'Iker Augusto, fotógrafo y filmmaker en Sitges (Barcelona): fútbol, calle, conciertos, eventos y vídeo.',
+      byline: 'Por Iker Augusto, fotógrafo y filmmaker en Sitges (Barcelona).',
       worksDescription: 'Selección de proyectos de fotografía y vídeo de Iker Augusto.',
       aboutDescription: 'Sobre Iker Augusto: trayectoria, forma de trabajar y archivo detrás de las cámaras.',
       contactDescription: 'Contacta con Iker Augusto para encargos de fotografía y vídeo.',
