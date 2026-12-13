@@ -22,9 +22,6 @@ const SHELF = [
 const START = 0;
 // Repeat the few tapes until the shelf is full
 const COPIES = Math.max(3, Math.ceil(30 / SHELF.length));
-const YEAR0 = 2026;
-const YEAR1 = 2027;
-const TICKS = 48; // ~weekly, a month every 4
 // Spine tones in the site's palette: [background, ink]
 const TONES = [
   ['#111111', '#f2f2f2'],
@@ -81,7 +78,6 @@ export default function Archive() {
   const shelfRef = useRef(null);
   const tapeEls = useRef([]);
   const ringRef = useRef(null);
-  const dotRef = useRef(null);
   const capRefs = useRef({});
   const detailRef = useRef(null);
   const dRefs = useRef({});
@@ -235,7 +231,12 @@ export default function Archive() {
       if (delta > N / 2) delta -= N;
       st.T = cur + delta;
     };
-    api.current = { step, openDetail, closeDetail, goToFilm };
+    // Straight to the film's page
+    const openFilm = () => {
+      st.T = Math.round(st.T);
+      navigate(localePath(films[mod(st.T, N)].link));
+    };
+    api.current = { step, openDetail, closeDetail, goToFilm, openFilm };
 
     // Pointer: drag the shelf, tap a tape, hover lifts it
     let mx = W / 2;
@@ -292,7 +293,7 @@ export default function Archive() {
       const tape = tapeAt(e.clientX, e.clientY);
       if (!tape) return;
       const r = rel(Number(tape.dataset.v), st.T);
-      if (Math.abs(r) < 0.5) openDetail();
+      if (Math.abs(r) < 0.5) openFilm();
       else st.T = Math.round(st.T + r);
     };
     let snap = 0;
@@ -310,7 +311,7 @@ export default function Archive() {
       if (open) return;
       if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
-      else if (e.key === 'Enter' && !e.target.closest?.('a,button')) openDetail();
+      else if (e.key === 'Enter' && !e.target.closest?.('a,button')) openFilm();
     };
     shelf.addEventListener('pointerdown', onDown);
     window.addEventListener('pointermove', onMove);
@@ -323,7 +324,6 @@ export default function Archive() {
     // One frame loop for everything
     let tiltX = 0;
     let tiltY = 0;
-    let dotYear = films[mod(Math.round(st.s), N)].year;
     let last = performance.now();
     let raf = 0;
     const frame = (now) => {
@@ -391,14 +391,6 @@ export default function Archive() {
         ring.style.transform = `translate(-50%,-50%) scale(${rs})`;
       }
 
-      const f0 = Math.floor(st.s);
-      const fr = st.s - f0;
-      const a = films[mod(f0, N)].year;
-      const b = films[mod(f0 + 1, N)].year;
-      const yr = b < a ? (fr < 0.5 ? a : b) : a + (b - a) * fr;
-      dotYear = Math.abs(yr - dotYear) > 0.7 || reduced ? yr : dotYear + (yr - dotYear) * (1 - Math.exp(-14 * dt));
-      if (dotRef.current) dotRef.current.style.left = `${((dotYear - YEAR0) / (YEAR1 - YEAR0)) * 100}%`;
-
       if (inkStart !== null) {
         const tt = now - inkStart;
         blotRefs.current.forEach((c, i) => {
@@ -421,24 +413,7 @@ export default function Archive() {
       window.removeEventListener('resize', measure);
       Object.values(caps).forEach((m) => m && (m.textContent = ''));
     };
-  }, [films, N, M, tx]);
-
-  const onTimeline = (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const year = YEAR0 + ((e.clientX - r.left) / r.width) * (YEAR1 - YEAR0);
-    let best = 0;
-    films.forEach((f, i) => {
-      if (Math.abs(f.year - year) < Math.abs(films[best].year - year)) best = i;
-    });
-    api.current.goToFilm?.(best);
-  };
-
-  const ticks = Array.from({ length: TICKS + 1 }, (_, i) => i);
-  const monthName = (m) =>
-    new Intl.DateTimeFormat(language === 'es' ? 'es-ES' : 'en-GB', { month: 'short' })
-      .format(new Date(YEAR0, m, 1))
-      .replace('.', '')
-      .toUpperCase();
+  }, [films, N, M, tx, navigate, localePath]);
 
   return (
     <PageTransition>
@@ -491,7 +466,7 @@ export default function Archive() {
           className="vhs-ring"
           ref={ringRef}
           aria-label={tx.play}
-          onClick={() => api.current.openDetail?.()}
+          onClick={() => api.current.openFilm?.()}
         >
           <svg viewBox="0 0 12 12" aria-hidden="true">
             <path d="M3 1.5 L10.5 6 L3 10.5 Z" />
@@ -515,19 +490,6 @@ export default function Archive() {
           </svg>
         </button>
 
-        <div className="vhs-timeline" role="slider" aria-label={tx.timeline} aria-valuemin={YEAR0} aria-valuemax={YEAR1} tabIndex={-1} onClick={onTimeline}>
-          <span className="vhs-tl-line" />
-          {ticks.map((i) => {
-            const major = i % 4 === 0;
-            const label = i === TICKS ? String(YEAR1) : major ? monthName(i / 4) : null;
-            return (
-              <span key={i} className={`vhs-tick${major ? ' vhs-tick--major' : ''}`} style={{ left: `${(i / TICKS) * 100}%` }}>
-                {label && <em>{label}</em>}
-              </span>
-            );
-          })}
-          <span className="vhs-tl-dot" ref={dotRef} />
-        </div>
         <p className="vhs-hint">{tx.hint}</p>
 
         <div className="vhs-detail" ref={detailRef} hidden role="dialog" aria-modal="true" aria-label={tx.srTitle}>
