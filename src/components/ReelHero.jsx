@@ -8,6 +8,8 @@ import { GALLERIES } from './PlaybookHero';
 import { Reelbend } from '../vendor/reelbend/adapters/react/Reelbend.js';
 import { configurationContract } from '../vendor/reelbend/src/configuration.js';
 import '../vendor/reelbend/src/styles.css';
+import framing from '../data/reelFraming.json';
+import ReelFramer from './demo/ReelFramer';
 import './ReelHero.css';
 
 /*
@@ -23,6 +25,9 @@ export default function ReelHero() {
   const filmRef = useRef(null);
   const [center, setCenter] = useState(0);
   const es = language === 'es';
+  // Crop point of each photo (% from left / top), set with the framing editor
+  const [crop, setCrop] = useState(framing);
+  const at = (g) => crop[g.id] ?? [50, 45];
 
   const options = useMemo(() => {
     const n = Math.min(GALLERIES.length, 12);
@@ -42,12 +47,13 @@ export default function ReelHero() {
         mouseDrag: true,
         imageUrls: GALLERIES.slice(0, n).map((g) => encodeURI(g.image)),
         imageAlt: GALLERIES.slice(0, n).map((g) => g.title),
-        focalX: GALLERIES.slice(0, n).map(() => 50),
-        focalY: GALLERIES.slice(0, n).map(() => 45),
+        focalX: GALLERIES.slice(0, n).map((g) => at(g)[0]),
+        focalY: GALLERIES.slice(0, n).map((g) => at(g)[1]),
         ariaLabel: es ? 'Carrete con las galerías' : 'Film strip of the galleries',
       }),
     );
-  }, [es]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [es, crop]);
 
   // Which gallery sits in the middle: the frame with the most colour
   useEffect(() => {
@@ -101,6 +107,10 @@ export default function ReelHero() {
           {es ? 'Abrir galería' : 'Open gallery'} →
         </button>
       </motion.div>
+
+      {import.meta.env.DEV && (
+        <ReelFramer gallery={cur} value={at(cur)} onChange={(v) => setCrop((c) => ({ ...c, [cur.id]: v }))} all={crop} />
+      )}
 
       <div className="reel-bar">
         <span>{dict.playbook.statusBadge}</span>
