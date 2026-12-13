@@ -1,11 +1,12 @@
 /* Archive (demo): VHS tapes on a curved shelf */
 .vhs-page {
-  --paper: #ece8e0;
-  --sheet: #f3f0ea;
-  --ink: #141414;
-  --muted: #6d6a63;
-  --cobalt: #1f3fb0;
-  --rule: rgba(20, 20, 20, 0.9);
+  /* the site's palette: near-black, off-white, grey */
+  --paper: var(--bg-color, #050505);
+  --sheet: #0a0a0a;
+  --ink: var(--text-color, #f2f2f2);
+  --muted: var(--text-muted, #888888);
+  --cobalt: var(--text-color, #f2f2f2);
+  --rule: rgba(242, 242, 242, 0.45);
   --H: min(47vh, 33vw);
   --cy: 41%;
   position: fixed;
@@ -39,9 +40,8 @@
   inset: 0;
   z-index: 40;
   pointer-events: none;
-  mix-blend-mode: multiply;
-  opacity: 0.6;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Giant halftone kanji: 写真 (photographs) / の記憶 (of memory) */
@@ -49,20 +49,20 @@
   position: fixed;
   z-index: 1;
   writing-mode: vertical-rl;
-  font-family: 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', sans-serif;
+  font-family: var(--font-display);
   font-weight: 800;
-  font-size: min(19vh, 12.5vw);
-  line-height: 1.02;
-  letter-spacing: 0.02em;
+  font-size: min(17vh, 11vw);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
   color: transparent;
   background:
-    radial-gradient(circle at 50% 50%, rgba(64, 82, 138, 0.55) 0 36%, transparent 40%) 0 0 / 3px 3px,
-    rgba(110, 122, 160, 0.26);
+    radial-gradient(circle at 50% 50%, rgba(242, 242, 242, 0.32) 0 36%, transparent 40%) 0 0 / 3px 3px,
+    rgba(242, 242, 242, 0.03);
   -webkit-background-clip: text;
   background-clip: text;
   pointer-events: none;
 }
-.vhs-kanji--l { left: 2.4vw; top: 13vh; }
+.vhs-kanji--l { left: 2.4vw; top: 13vh; transform: rotate(180deg); }
 .vhs-kanji--r { right: 2.4vw; top: 9vh; }
 
 .vhs-floor {
@@ -72,7 +72,7 @@
   width: min(96vw, calc(var(--H) * 3.6));
   height: calc(var(--H) * 0.26);
   transform: translate(-50%, -50%);
-  background: radial-gradient(50% 50% at 50% 40%, rgba(40, 32, 20, 0.3), rgba(40, 32, 20, 0.1) 55%, transparent 72%);
+  background: radial-gradient(50% 50% at 50% 40%, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03) 55%, transparent 72%);
   pointer-events: none;
   z-index: 2;
 }
@@ -164,8 +164,8 @@
 }
 .vhs-sp-name {
   writing-mode: vertical-rl;
-  font-family: var(--font-sans);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-weight: 400;
   font-size: calc(var(--ws) * 0.13);
   letter-spacing: 0.16em;
   opacity: 0.8;
@@ -184,8 +184,8 @@
   width: var(--d);
   left: calc(var(--d) / -2);
   transform: rotateY(90deg) translateZ(calc(var(--ws) / 2));
-  box-shadow: 0 34px 60px -30px rgba(20, 16, 10, 0.6);
-  background: #efe8da;
+  box-shadow: 0 34px 60px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  background: #0e0e0e;
   color: var(--ink);
   display: flex;
   flex-direction: column;
@@ -194,10 +194,11 @@
 }
 .vhs-cv::after { opacity: var(--sh-cv, 0.82); }
 .vhs-cv-by {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: calc(var(--d) * 0.038);
-  letter-spacing: 0.18em;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: calc(var(--d) * 0.036);
+  letter-spacing: 0.08em;
+  color: var(--muted);
   text-align: center;
 }
 .vhs-cv-title {
@@ -215,7 +216,7 @@
   min-height: 0;
   background-size: cover;
   border-radius: 1px;
-  box-shadow: inset 0 0 0 1px rgba(20, 20, 20, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 .vhs-cv-foot {
   display: flex;
@@ -226,15 +227,15 @@
 .vhs-cv-foot b {
   font-weight: 800;
   font-size: calc(var(--d) * 0.07);
-  border: 2px solid var(--ink);
+  border: 1.5px solid var(--ink);
   padding: 0 0.25em;
   line-height: 1.1;
 }
 .vhs-cv-foot i {
   font-style: normal;
-  font-weight: 700;
-  font-size: calc(var(--d) * 0.05);
-  color: #b5402b;
+  font-family: var(--font-mono);
+  font-size: calc(var(--d) * 0.045);
+  color: var(--muted);
 }
 
 /* Play ring on the cover's lower-left corner */
@@ -245,7 +246,7 @@
   height: 42px;
   border-radius: 50%;
   border: 1px solid var(--cobalt);
-  background: rgba(236, 232, 224, 0.8);
+  background: rgba(5, 5, 5, 0.75);
   display: grid;
   place-items: center;
   padding: 0;
@@ -278,20 +279,23 @@
 }
 .vhs-mask--title {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: clamp(28px, 3.4vw, 46px);
   letter-spacing: -0.015em;
   line-height: 1.05;
 }
 .vhs-mask--sub {
-  font-weight: 600;
+  font-family: var(--font-mono);
+  color: var(--muted);
+  font-weight: 400;
   font-size: 9.5px;
   letter-spacing: 0.24em;
   line-height: 1.4;
 }
 .vhs-rule { width: 18px; height: 1px; background: var(--cobalt); }
 .vhs-mask--year {
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-weight: 400;
   font-size: 10.5px;
   letter-spacing: 0.08em;
   line-height: 1.4;
@@ -353,7 +357,9 @@
   left: 0;
   transform: translateX(-50%);
   font-style: normal;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  color: var(--muted);
+  font-weight: 400;
   font-size: 9.5px;
   letter-spacing: 0.08em;
 }
@@ -374,7 +380,8 @@
   bottom: 24px;
   z-index: 20;
   margin: 0;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-weight: 400;
   font-size: 10.5px;
   letter-spacing: 0.14em;
   color: var(--cobalt);
@@ -397,10 +404,11 @@
   align-items: center;
   height: 21px;
   padding: 0 8px;
-  border: 1px solid var(--rule);
+  border: 0;
+  padding: 0;
   background: none;
-  font-family: var(--font-sans);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-weight: 400;
   font-size: 10.5px;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -416,29 +424,32 @@
 .vhs-d-mask { display: block; overflow: hidden; }
 .vhs-d-line { display: block; }
 .vhs-d-sub {
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-weight: 400;
   font-size: 10.5px;
   letter-spacing: 0.14em;
   color: var(--cobalt);
 }
 .vhs-d-title {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: clamp(44px, 5.2vw, 80px);
   letter-spacing: -0.03em;
   line-height: 0.95;
   color: var(--cobalt);
 }
 .vhs-d-meta {
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-weight: 400;
   font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--muted);
 }
 .vhs-d-desc {
-  font-family: var(--font-serif);
-  font-size: 17px;
-  line-height: 1.5;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: #cfcfcf;
   max-width: 42ch;
 }
 .vhs-d-credit {
@@ -450,17 +461,17 @@
 .vhs-d-cta {
   height: 44px;
   padding: 0 20px;
-  border: 1px solid var(--cobalt);
+  border: 1px solid var(--rule);
   background: none;
   color: var(--cobalt);
-  font-family: var(--font-sans);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-weight: 400;
   font-size: 10.5px;
   letter-spacing: 0.14em;
   cursor: pointer;
   justify-self: start;
 }
-.vhs-d-cta:hover { background: var(--cobalt); color: var(--sheet); }
+.vhs-d-cta:hover { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
 .vhs-poster {
   align-self: center;
   justify-self: center;

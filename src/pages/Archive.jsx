@@ -14,33 +14,23 @@ import './Archive.css';
  * gallery covers. Shelf order is chronological; years are approximate (placeholders).
  */
 const SHELF = [
-  // id, position on the timeline (year), cover photo
-  ['the-weeknd', 2023.55, '/assets/the-weeknd/webp/fotoportada1.webp'],
-  ['new-york', 2024.6, '/assets/ny/portada.webp'],
-  ['london', 2025.25, '/assets/london/webp/foto portada 2.webp'],
-  ['fm-sitges-2025', 2025.62, '/assets/fm-sitges-2025/R6M22469.webp'],
+  // Only the galleries with a film. id, position on the timeline (year), cover photo
   ['norway', 2026.05, '/assets/Noruega/webp/_6M25407.webp'],
-  ['huck-knife-pro', 2026.13, '/assets/salomon/webp/portada.webp'],
   ['hyrox-barcelona', 2026.22, '/assets/hyrox-barcelona/cover.webp'],
   ['vie-nuit', 2026.3, '/assets/vie-nuit/cover.webp'],
-  ['hugo-bravo', 2026.4, '/assets/hugo-bravo/webp/foto portada 1.webp'],
-  ['tour-de-france', 2026.52, '/assets/tour-de-france/webp/portada1.webp'],
 ];
-const START = 3; // opens on Festa Major
-const COPIES = 3;
-const YEAR0 = 2023;
+const START = 0;
+// Repeat the few tapes until the shelf is full
+const COPIES = Math.max(3, Math.ceil(30 / SHELF.length));
+const YEAR0 = 2026;
 const YEAR1 = 2027;
-const MONTHS = (YEAR1 - YEAR0) * 12;
-// Worn cardboard tones for the spines: [background, ink]
+const TICKS = 48; // ~weekly, a month every 4
+// Spine tones in the site's palette: [background, ink]
 const TONES = [
-  ['#1c1b19', '#efe8da'],
-  ['#e8e0cf', '#141414'],
-  ['#25389c', '#efe8da'],
-  ['#b5402b', '#f4eee3'],
-  ['#d6c7a4', '#141414'],
-  ['#2e2c28', '#e3b84c'],
+  ['#111111', '#f2f2f2'],
+  ['#e9e9e6', '#0a0a0a'],
+  ['#1d1d1d', '#9a9a9a'],
 ];
-// Ink blots of the detail poster: cx, cy, delay (ms)
 const BLOTS = [
   [150, 330, 0],
   [340, 600, 120],
@@ -443,7 +433,12 @@ export default function Archive() {
     api.current.goToFilm?.(best);
   };
 
-  const ticks = Array.from({ length: MONTHS + 1 }, (_, i) => i);
+  const ticks = Array.from({ length: TICKS + 1 }, (_, i) => i);
+  const monthName = (m) =>
+    new Intl.DateTimeFormat(language === 'es' ? 'es-ES' : 'en-GB', { month: 'short' })
+      .format(new Date(YEAR0, m, 1))
+      .replace('.', '')
+      .toUpperCase();
 
   return (
     <PageTransition>
@@ -451,8 +446,8 @@ export default function Archive() {
         <h1 className="vhs-sr">{tx.srTitle}</h1>
         <span className="vhs-probe" ref={probeRef} aria-hidden="true" />
         <div className="vhs-grain" aria-hidden="true" />
-        <div className="vhs-kanji vhs-kanji--l" aria-hidden="true">写真</div>
-        <div className="vhs-kanji vhs-kanji--r" aria-hidden="true">の記憶</div>
+        <div className="vhs-kanji vhs-kanji--l" aria-hidden="true">{tx.sideL}</div>
+        <div className="vhs-kanji vhs-kanji--r" aria-hidden="true">{tx.sideR}</div>
         <div className="vhs-floor" aria-hidden="true" />
 
         <section className="vhs-shelf" ref={shelfRef} aria-label={tx.srTitle}>
@@ -523,10 +518,11 @@ export default function Archive() {
         <div className="vhs-timeline" role="slider" aria-label={tx.timeline} aria-valuemin={YEAR0} aria-valuemax={YEAR1} tabIndex={-1} onClick={onTimeline}>
           <span className="vhs-tl-line" />
           {ticks.map((i) => {
-            const major = i % 12 === 0;
+            const major = i % 4 === 0;
+            const label = i === TICKS ? String(YEAR1) : major ? monthName(i / 4) : null;
             return (
-              <span key={i} className={`vhs-tick${major ? ' vhs-tick--major' : i % 3 === 0 ? ' vhs-tick--q' : ''}`} style={{ left: `${(i / MONTHS) * 100}%` }}>
-                {major && <em>{YEAR0 + i / 12}</em>}
+              <span key={i} className={`vhs-tick${major ? ' vhs-tick--major' : ''}`} style={{ left: `${(i / TICKS) * 100}%` }}>
+                {label && <em>{label}</em>}
               </span>
             );
           })}
@@ -536,14 +532,14 @@ export default function Archive() {
 
         <div className="vhs-detail" ref={detailRef} hidden role="dialog" aria-modal="true" aria-label={tx.srTitle}>
           <button type="button" className="vhs-close vhs-box" ref={closeRef} onClick={() => api.current.closeDetail?.()}>
-            {tx.close} / 閉じる
+            {tx.close}
           </button>
           <div className="vhs-d-text">
             <span className="vhs-d-mask"><span className="vhs-d-line vhs-d-sub" ref={(el) => (dRefs.current.sub = el)} /></span>
             <span className="vhs-d-mask"><span className="vhs-d-line vhs-d-title" ref={(el) => (dRefs.current.title = el)} /></span>
             <span className="vhs-d-mask"><span className="vhs-d-line vhs-d-meta" ref={(el) => (dRefs.current.meta = el)} /></span>
             <span className="vhs-d-mask"><span className="vhs-d-line vhs-d-desc" ref={(el) => (dRefs.current.desc = el)} /></span>
-            <span className="vhs-d-mask"><span className="vhs-d-line vhs-d-credit">{tx.credit} 作品</span></span>
+            <span className="vhs-d-mask"><span className="vhs-d-line vhs-d-credit">{tx.credit}</span></span>
             <span className="vhs-d-mask">
               <button
                 type="button"
