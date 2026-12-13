@@ -1,0 +1,55 @@
+[data-tile-rise-mounted] {
+  display: block;
+  position: relative;
+  isolation: isolate;
+}
+
+[data-tile-rise-mounted][data-tile-panel] {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100%;
+  min-height: 0;
+}
+:where([data-tile-rise-mounted][data-tile-panel]):focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+
+:where([data-tile-rise-mounted] > section) {
+  box-sizing: border-box;
+  position: relative;
+  margin: 0;
+  min-height: var(--tile-rise-height, 100svh);
+  display: flow-root;
+}
+.tile-rise__anchor {
+  position: sticky;
+  top: 0;
+  height: 0;
+  z-index: 20;
+}
+.tile-rise__stage {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--tile-rise-height);
+  overflow: hidden;
+  isolation: isolate;
+  overflow-anchor: none;
+}
+.tile-rise__stage[hidden] { display: none; }
+.tile-rise__stage canvas { display: block; width: 100%; height: 100%; }
+
+/* Optional printable covers for an empty mount or a section marked data-tile-paper. */
+:where([data-tile-rise-mounted]) > [data-tile-paper="loop"] {
+  background-color: #b9c8f7;
+  background-image:
+    repeating-radial-gradient(ellipse 34% 58% at 53% 53%, transparent 0 7.9%, #2337a8 8% 12.6%, transparent 12.7% 17%);
+  background-size: 116% 138%;
+  background-position: center;
+}
+:where([data-tile-rise-mounted]) > [data-tile-paper="fan"] {
+  background-color: #ff6946;
+  background-image: repeating-conic-gradient(from -36deg at 78% 78%, #782423 0 6deg, transparent 6.2deg 13deg);
+}
+:where([data-tile-rise-mounted]) > [data-tile-paper="orbit"] {
+  background-color: #d2ee98;
+  background-image:
+    repeating-radial-gradient(ellipse 59% 26% at 17% 74%, transparent 0 9%, #204a37 9.2% 15%, transparent 15.2% 22%);
+}

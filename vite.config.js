@@ -10,6 +10,37 @@ import { STATIC_PATHS, metaFor, canonicalUrl, alternates, projectOgImage } from 
 import { jsonLdFor } from './src/lib/structuredData.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
+
+/** Demo, dev server only: the reel framing editor saves each photo's crop point here. */
+function reelFramingSaver() {
+  const file = path.resolve(__dirname, 'src/data/reelFraming.json')
+  return {
+    name: 'reel-framing-saver',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/__reel-framing', (req, res) => {
+        if (req.method !== 'POST') { res.statusCode = 405; return res.end() }
+        let body = ''
+        req.on('data', (c) => { body += c; if (body.length > 1e5) req.destroy() })
+        req.on('end', () => {
+          try {
+            const data = JSON.parse(body)
+            const clean = {}
+            for (const [id, v] of Object.entries(data)) {
+              if (!/^[a-z0-9-]+$/.test(id) || !Array.isArray(v) || v.length !== 2) throw new Error('bad entry')
+              clean[id] = v.map((n) => Math.max(0, Math.min(100, Math.round(Number(n)) || 0)))
+            }
+            fs.writeFileSync(file, JSON.stringify(clean, null, 2) + '\n')
+            res.end('ok')
+          } catch {
+            res.statusCode = 400
+            res.end('bad request')
+          }
+        })
+      })
+    },
+  }
+}
 const OUT_DIR = path.resolve(__dirname, 'dist')
 
 const escapeAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -135,7 +166,9 @@ function siteMeta(siteUrl) {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, __dirname, 'VITE_')
   return {
-    plugins: [react(), siteMeta(env.VITE_SITE_URL)],
+    plugins: [react(), siteMeta(env.VITE_SITE_URL), reelFramingSaver()],
+    // demo worktree: node_modules is a link to the main project's
+    server: { fs: { allow: ['..'] } },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),

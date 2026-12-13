@@ -1,3 +1,4 @@
+import ElasticTitle from '../components/demo/ElasticTitle';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useSpring } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -222,7 +223,7 @@ export default function Works() {
               <div className="swagg-work-group">
                 <div className="swagg-title-wrap">
                   <h1 className="swagg-main-title">
-                    <SplitReveal text="WORK" delay={0.1} />
+                    <ElasticTitle text="WORK" delay={0.1} />
                   </h1>
                   <DrawLine trigger="inView" duration={550} delay={250} className="draw-line--accent" />
                 </div>

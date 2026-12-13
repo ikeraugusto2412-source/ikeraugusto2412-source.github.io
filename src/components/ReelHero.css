@@ -1,0 +1,231 @@
+/* ── Home as a roll of 35 mm film ─────────────────────────────── */
+.reel-stage {
+  --film: #15110c;
+  --edge: #ff9a3c; /* edge print, like the orange lettering on film stock */
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(90% 60% at 50% 55%, #1b1b1b 0%, #0a0a0a 70%);
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  user-select: none;
+  cursor: grab;
+}
+
+.reel-stage:active {
+  cursor: grabbing;
+}
+
+.reel-head {
+  padding: clamp(86px, 13vh, 130px) clamp(1.25rem, 5vw, 4rem) 0;
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+}
+
+.reel-brand {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1rem, 1.6vw, 1.4rem);
+  color: #fff;
+}
+
+.reel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.6rem, 8vw, 7.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.reel-viewport {
+  position: relative;
+  align-self: center;
+  perspective: 1300px;
+  perspective-origin: 50% 50%;
+}
+
+.reel-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+/* One frame of film: edge band with sprockets, picture, edge band */
+.reel-frame {
+  --colour: 0;
+  --h: clamp(150px, 30vh, 330px);
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: 0 calc(var(--h) * 0.06);
+  border: none;
+  margin: 0 -1px 0 0; /* frames overlap by a hair so the strip stays continuous when it bends */
+  background: var(--film);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  will-change: transform;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.reel-edge {
+  position: relative;
+  height: calc(var(--h) * 0.2);
+}
+
+.reel-edge::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 34%;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(var(--h) * 0.055),
+    #e8e2d6 calc(var(--h) * 0.055) calc(var(--h) * 0.135),
+    transparent calc(var(--h) * 0.135) calc(var(--h) * 0.19)
+  );
+  border-radius: 2px;
+  opacity: 0.88;
+}
+
+.reel-print {
+  position: absolute;
+  left: 6px;
+  font-family: var(--font-mono);
+  font-size: clamp(8px, 1.1vh, 11px);
+  letter-spacing: 0.12em;
+  color: var(--edge);
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+.reel-edge--top .reel-print {
+  bottom: 2px;
+}
+
+.reel-edge--bottom .reel-print {
+  top: 2px;
+}
+
+.reel-arrow {
+  font-size: 0.9em;
+}
+
+.reel-pic {
+  display: block;
+  height: var(--h);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #000;
+}
+
+.reel-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* the middle frame is in colour, the rest black and white */
+  filter: grayscale(calc(1 - var(--colour))) contrast(calc(1.12 - var(--colour) * 0.12)) brightness(calc(0.78 + var(--colour) * 0.22));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reel-frame:hover .reel-pic img {
+    transform: scale(1.04);
+  }
+}
+
+.reel-frame:focus-visible {
+  outline: 2px solid var(--edge);
+  outline-offset: 4px;
+}
+
+.reel-caption {
+  padding: 0 clamp(1.25rem, 5vw, 4rem) 1.2rem;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  color: #fff;
+  min-height: 3.2rem;
+}
+
+.reel-caption-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--edge);
+  letter-spacing: 0.1em;
+}
+
+.reel-caption-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.reel-caption-field {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.reel-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.9rem clamp(1.25rem, 5vw, 4rem) 1.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+@media (max-width: 700px) {
+  .reel-frame {
+    --h: 26vh;
+  }
+  .reel-head {
+    padding-top: 92px;
+  }
+}
+
+/* Tweakit Reelbend host */
+.reel-film {
+  position: relative;
+  min-height: 0;
+  color: #ff9a3c; /* focus outline of the film */
+}
+
+.reel-open {
+  margin-left: auto;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: none;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.reel-stage--tweakit {
+  cursor: default;
+  /* no title: the film takes the screen between the top bar and the caption */
+  grid-template-rows: 1fr auto auto;
+  padding-top: clamp(70px, 9vh, 96px);
+}

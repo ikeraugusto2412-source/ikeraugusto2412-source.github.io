@@ -403,8 +403,8 @@
 
 .bignav-label {
   font-family: var(--font-display);
-  /* ALL items same size — no change on hover */
-  font-size: clamp(4rem, 13vw, 17rem);
+  /* ALL items same size — no change on hover. Capped by the screen height so all five fit */
+  font-size: min(clamp(4rem, 13vw, 17rem), 11.2svh);
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: -0.03em;
@@ -590,8 +590,8 @@
   }
 
   .bignav-label {
-    font-size: 17vh;
-    font-size: min(13vw, 17svh);
+    font-size: 13.5vh;
+    font-size: min(12vw, 11.2svh);
   }
 }
 
@@ -734,7 +734,7 @@
     padding-bottom: 0.5rem;
   }
   .bignav-label {
-    font-size: 13svh;
-    font-size: min(10vw, 13svh);
+    font-size: 8.8svh;
+    font-size: min(10vw, 8.8svh);
   }
 }

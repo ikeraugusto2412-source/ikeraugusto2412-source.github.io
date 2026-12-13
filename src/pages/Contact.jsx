@@ -1,3 +1,4 @@
+import ElasticTitle from '../components/demo/ElasticTitle';
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -148,26 +149,8 @@ export default function Contact() {
             </motion.span>
 
             <div className="contact-hero-heading">
-              <div style={{ overflow: 'hidden' }}>
-                <motion.h1
-                  className="contact-h1-line"
-                  initial={{ y: '110%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-                >
-                  SAY
-                </motion.h1>
-              </div>
-              <div style={{ overflow: 'hidden' }}>
-                <motion.h1
-                  className="contact-h1-line contact-h1-italic"
-                  initial={{ y: '110%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.23 }}
-                >
-                  {dict.contact.h1}
-                </motion.h1>
-              </div>
+              <ElasticTitle as="h1" className="contact-h1-line" text="SAY" delay={0.15} />
+              <ElasticTitle as="h1" className="contact-h1-line contact-h1-italic" text={dict.contact.h1} delay={0.35} />
             </div>
 
             <motion.div

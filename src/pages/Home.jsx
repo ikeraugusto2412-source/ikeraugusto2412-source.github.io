@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import PageTransition from '../components/PageTransition';
-import PlaybookHero from '../components/PlaybookHero';
+import ReelHero from '../components/ReelHero';
 import useScrollLock from '../hooks/useScrollLock';
 
 export default function Home() {
@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <PageTransition>
       <div style={{ width: '100%', height: '100dvh', overflow: 'hidden' }}>
-        <PlaybookHero />
+        <ReelHero />
       </div>
     </PageTransition>
   );

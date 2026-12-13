@@ -1,0 +1,129 @@
+.reelbend {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.reelbend.is-dragging {
+  cursor: grabbing;
+}
+
+.reelbend:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.reelbend__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.reelbend.is-open .reelbend__canvas {
+  opacity: 0.3;
+}
+
+.reelbend.is-closing .reelbend__canvas {
+  opacity: 1;
+}
+
+.reelbend__list,
+.reelbend__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.reelbend__status--error {
+  left: 50%;
+  bottom: 12px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 6px 12px;
+  clip-path: none;
+  transform: translateX(-50%);
+  border-radius: 6px;
+  background: #1e1e1e;
+  color: #ffffff;
+  font: 13px/1.4 system-ui, sans-serif;
+}
+
+.reelbend__viewer {
+  position: absolute;
+  inset: 0;
+  cursor: default;
+}
+
+.reelbend__viewer[hidden] {
+  display: none;
+}
+
+.reelbend__picture {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+  transform-origin: 0 0;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.28);
+}
+
+.reelbend__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #1e1e1e;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.reelbend__close::before,
+.reelbend__close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 2px;
+  margin: -1px 0 0 -9px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.reelbend__close::after {
+  transform: rotate(-45deg);
+}
+
+.reelbend__close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.reelbend.is-closing .reelbend__close {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reelbend__canvas {
+    transition: none;
+  }
+}

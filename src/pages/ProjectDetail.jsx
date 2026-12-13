@@ -26,6 +26,7 @@ import palettes from '../data/palettes.json';
 import { sizedSrc } from '../lib/images';
 import CinemaVideoPlayer from '../components/CinemaVideoPlayer';
 import FootballArchive from '../components/FootballArchive';
+import ElasticTitle from '../components/demo/ElasticTitle';
 import { FestaHero, Cercavila, FestaGrid } from '../components/FestaMajor';
 import GalleryIntroTransition from '../components/GalleryIntroTransition';
 import NotFound from './NotFound';
@@ -153,7 +154,7 @@ export default function ProjectDetail() {
               ? `${dict.reel.label} · ${project.location}`
               : project.videoUrl && !galleryImages.length
               ? `${project.category[language] || project.category.en} · ${project.year}`
-              : `${project.gridImages ? project.gridImages.length : '30'} ${dict.projectDetail.photographs} · ${dict.projectDetail.archivalSeries}`
+              : `${project.gridImages ? project.gridImages.length : '30'} ${dict.projectDetail.photographs} · ${project.year}`
           }
           previewImages={
             project.gridImages && project.gridImages.length > 0
@@ -241,9 +242,7 @@ export default function ProjectDetail() {
             </div>
 
             <div className="project-title-mask">
-              <h1 className="project-monumental-title">
-                {project.title.toUpperCase()}
-              </h1>
+              <ElasticTitle as="h1" className="project-monumental-title" text={project.title.toUpperCase()} delay={0.2} align="center" />
             </div>
           </div>
 
