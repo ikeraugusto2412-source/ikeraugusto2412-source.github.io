@@ -218,20 +218,10 @@ export default function About() {
 
         {/* ════════ THE PERSON + WORKING ARCHIVE FOLDER ════════ */}
         <section className="about-dossier container">
-          <div className="about-dossier-grid">
+          <div className="about-dossier-grid about-dossier-grid--folder-only">
+            {/* The personal text is on hold until Iker writes their own (translations keep personH2/personBio) */}
             <div className="about-dossier-left">
               <FadeIn delay={0}><span className="about-tag">{dict.about.personTag}</span></FadeIn>
-              <Reveal delay={0.1} underline>
-                <h2 className="about-portrait-h2">{dict.about.personH2Part1}<br /><em>{dict.about.personH2Part2}</em></h2>
-              </Reveal>
-              <FadeIn delay={0.25} className="about-portrait-text-wrap">
-                <p className="about-bio-body">
-                  {dict.about.personBio1}
-                </p>
-                <p className="about-bio-body">
-                  {dict.about.personBio2}
-                </p>
-              </FadeIn>
             </div>
 
             <div className="about-dossier-right">

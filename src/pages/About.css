@@ -658,6 +658,14 @@
   flex-direction: column;
 }
 
+/* Only the folder for now: tag on top, folder centred */
+.about-dossier-grid--folder-only {
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  justify-items: center;
+}
+.about-dossier-grid--folder-only .about-dossier-left { align-items: center; }
+
 .about-dossier-meta-specs {
   display: flex;
   flex-direction: column;
