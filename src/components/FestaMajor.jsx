@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform, useMotionTemplate } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import ProgressiveImage from './ProgressiveImage';
@@ -84,7 +84,29 @@ function Embers({ density = 140 }) {
   const ref = useRef(null);
   useVisibleLoop(ref, (canvas) => {
     const ctx = canvas.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Phones: fewer embers at 1x (they are soft glows, the extra pixels are not visible)
+    const light = window.matchMedia('(hover: none), (max-width: 700px)').matches;
+    const count = light ? Math.round(density * 0.4) : density;
+    const dpr = light ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    // One pre-drawn glow per hue band, stamped with drawImage (a new gradient per ember per frame was the cost)
+    const sprites = new Map();
+    const glowSprite = (hue) => {
+      const key = Math.round(hue / 4) * 4;
+      let s = sprites.get(key);
+      if (!s) {
+        s = document.createElement('canvas');
+        s.width = s.height = 64;
+        const c = s.getContext('2d');
+        const g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+        g.addColorStop(0, `hsla(${key}, 100%, 72%, 1)`);
+        g.addColorStop(0.4, `hsla(${key}, 100%, 55%, 0.45)`);
+        g.addColorStop(1, `hsla(${key - 10}, 100%, 40%, 0)`);
+        c.fillStyle = g;
+        c.fillRect(0, 0, 64, 64);
+        sprites.set(key, s);
+      }
+      return s;
+    };
     let W = 0;
     let H = 0;
     const pointer = { x: -999, y: -999, fx: -1 };
@@ -114,13 +136,14 @@ function Embers({ density = 140 }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
-    for (let i = 0; i < density; i++) {
+    for (let i = 0; i < count; i++) {
       const p = ember();
       p.y = Math.random() * H;
       p.life = Math.random() * p.max;
       parts.push(p);
     }
     const traca = (x, y, n = 46) => {
+      if (light) n = Math.round(n * 0.5);
       for (let i = 0; i < n; i++) {
         const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.4;
         const v = 4 + Math.random() * 10;
@@ -166,14 +189,10 @@ function Embers({ density = 140 }) {
         if (p.kind === 'spark') {
           streak(p, a, p.r);
         } else {
-          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
-          g.addColorStop(0, `hsla(${p.hue}, 100%, 72%, ${a})`);
-          g.addColorStop(0.4, `hsla(${p.hue}, 100%, 55%, ${a * 0.45})`);
-          g.addColorStop(1, `hsla(${p.hue - 10}, 100%, 40%, 0)`);
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 5, 0, Math.PI * 2);
-          ctx.fill();
+          const R = p.r * 5;
+          ctx.globalAlpha = a;
+          ctx.drawImage(glowSprite(p.hue), p.x - R, p.y - R, R * 2, R * 2);
+          ctx.globalAlpha = 1;
         }
       }
       for (let i = bursts.length - 1; i >= 0; i--) {
@@ -304,7 +323,7 @@ export function Cercavila({ images, parade, onOpen }) {
   const bg = useTransform(scrollYProgress, [0, 0.25, 0.45, 0.75, 1], SKY);
   const fuse = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
   const glow = useTransform(scrollYProgress, [0, 0.4, 1], [0.15, 0.45, 0.9]);
-  const glowBg = useMotionTemplate`radial-gradient(120% 70% at 50% 120%, rgba(255, 90, 20, ${glow}), transparent 70%)`;
+
 
   if (reduce) {
     // No pinning: a plain swipeable strip
@@ -328,7 +347,8 @@ export function Cercavila({ images, parade, onOpen }) {
   return (
     <section ref={wrapRef} className="festa-cercavila" style={{ height: `calc(100vh + ${dist}px)` }}>
       <motion.div className="festa-cercavila-sticky" style={{ backgroundColor: bg }}>
-        <motion.div className="festa-cercavila-glow" style={{ background: glowBg }} aria-hidden="true" />
+        {/* Fixed gradient, only its opacity follows the scroll (no repaint per scroll frame) */}
+        <motion.div className="festa-cercavila-glow" style={{ opacity: glow }} aria-hidden="true" />
         <header className="festa-section-head">
           <span>{t.paradeTag}</span>
           <h2>{t.paradeTitle}</h2>

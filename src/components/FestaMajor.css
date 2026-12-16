@@ -33,6 +33,7 @@
     radial-gradient(30% 25% at 20% 95%, rgba(255, 60, 0, 0.3), transparent 70%),
     radial-gradient(30% 25% at 80% 95%, rgba(255, 60, 0, 0.3), transparent 70%);
   animation: festa-breathe 3.2s ease-in-out infinite alternate;
+  will-change: transform, opacity;
   pointer-events: none;
 }
 
@@ -279,6 +280,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  background: radial-gradient(120% 70% at 50% 120%, rgba(255, 90, 20, 1), transparent 70%);
+  will-change: opacity;
 }
 
 .festa-track {
@@ -465,5 +468,27 @@
 @media (prefers-reduced-motion: reduce) {
   .festa-fuse-spark {
     animation: none;
+  }
+}
+
+/* Phones and tablets: same look, without the effects that repaint the screen every frame
+   (animated heat-haze filter, animated big text glow, blend-mode firelight) */
+@media (hover: none), (max-width: 700px) {
+  .festa-hero-title h1 {
+    filter: none;
+    animation: none;
+    text-shadow: 0 0 24px rgba(255, 120, 20, 0.6), 0 0 70px rgba(255, 60, 0, 0.4);
+  }
+  .festa-hero-title h1 span:last-child {
+    animation: none;
+    background-position: 0% 60%;
+  }
+  .festa-hero-frame-inner::after {
+    mix-blend-mode: normal;
+    animation: none;
+    opacity: 0.35;
+  }
+  .festa-hero-frame-inner img {
+    filter: none;
   }
 }
